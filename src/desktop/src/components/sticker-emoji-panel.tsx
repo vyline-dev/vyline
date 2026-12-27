@@ -494,7 +494,7 @@ export function StickerEmojiPanel({
       ];
 
   return (
-    <div className="vy-scale-in absolute bottom-full left-3 mb-2 flex h-[min(500px,72vh)] w-[min(460px,90vw)] flex-col overflow-hidden rounded-2xl border border-[var(--vy-border)] bg-[var(--vy-surface)] shadow-2xl md:left-5">
+    <div className="vy-scale-in absolute bottom-full left-3 mb-2 flex h-[min(360px,48vh)] w-[min(460px,90vw)] flex-col overflow-hidden rounded-2xl border border-[var(--vy-border)] bg-[var(--vy-surface)] shadow-2xl md:left-5 md:h-[min(500px,72vh)]">
       <div className="flex items-center gap-1 border-b border-[var(--vy-border)] px-1.5 pt-1.5">
         {tabs.map(([id, label]) => (
           <button
@@ -541,6 +541,8 @@ export function StickerEmojiPanel({
               <img
                 src={assetUrl(p.tabUrl)}
                 alt={uiText("")}
+                width={24}
+                height={24}
                 className="h-6 w-6 object-contain"
                 loading="lazy"
                 draggable={false}
