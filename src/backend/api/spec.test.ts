@@ -41,7 +41,7 @@ test("画面用 API の仕様は、登録したルートと過不足が無い", 
   const documented = operations(bffSpec()).map(({ key }) => key);
   expect(documented.sort()).toEqual(
     // 通話 WebSocket は index.ts が Hono の外で受ける。
-    [...registered(statusRouter, bffRouter), "GET /line/{accountId}/call/ws"].sort(),
+    [...registered(statusRouter, bffRouter), "GET /api/line/{accountId}/call/ws"].sort(),
   );
 });
 

@@ -66,7 +66,7 @@ bffRouter.route("/api/plugins", pluginsApi);
 // 通話 WebSocket だけは例外で、index.ts が Hono の外で受ける。
 bffRouter.openAPIRegistry.registerPath({
   method: "get",
-  path: "/line/{accountId}/call/ws",
+  path: "/api/line/{accountId}/call/ws",
   operationId: "connectCallWebSocket",
   summary: "通話 PCM ブリッジ WebSocket",
   description: "Vyline 拡張。Swagger UI からは接続不可（WebSocket 専用）",

@@ -6,6 +6,7 @@
 
 import { Hono, type Context } from "hono";
 import { cors } from "hono/cors";
+import { parse as parseCookies } from "hono/utils/cookie";
 import { HTTPException } from "hono/http-exception";
 
 import { existsSync } from "node:fs";
@@ -478,25 +479,14 @@ export default {
         // メディア取得と同様にサブデバイス cookie でも認証を受け付ける。
         // cookie は path=/api/ で発行されるので、フロントは
         // /api/line/{accountId}/call/ws へ接続する (旧パスも互換のため残す)。
-        const cookies = new Map(
-          (request.headers.get("cookie") ?? "")
-            .split(";")
-            .map((part) => part.trim())
-            .filter(Boolean)
-            .map((part) => {
-              const eq = part.indexOf("=");
-              return eq < 0
-                ? [part, ""]
-                : [part.slice(0, eq), decodeURIComponent(part.slice(eq + 1))];
-            }),
-        );
+        const cookies = parseCookies(request.headers.get("cookie") ?? "");
         const bearer =
           (request.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "") ||
-          cookies.get("vyline-sd-token") ||
+          cookies["vyline-sd-token"] ||
           "";
         const installationId =
           request.headers.get("x-vyline-installation-id") ??
-          cookies.get("vyline-sd-installation") ??
+          cookies["vyline-sd-installation"] ??
           undefined;
         const device = await getSubdeviceSession(bearer, installationId);
         if (!device) {

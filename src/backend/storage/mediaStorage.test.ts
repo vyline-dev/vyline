@@ -14,6 +14,7 @@ const {
   readMediaStorage,
   releaseMediaStorageCache,
   restoreMediaStorage,
+  statMediaStorage,
   writeMediaStorage,
 } = await import("./mediaStorage.js");
 
@@ -42,6 +43,20 @@ describe("media storage", () => {
       buf: bytes,
       contentType: "image/png",
     });
+  });
+
+  it.each([
+    ["M4A ", "audio/m4a", "audio"],
+    ["heic", "image/heic", "image"],
+    ["avif", "image/avif", "image"],
+    ["mp42", "video/mp4", "video"],
+  ] as const)("tells the type of untyped %j data apart", async (brand, contentType, mediaType) => {
+    const bytes = new Uint8Array([0, 0, 0, 24, ...Buffer.from(`ftyp${brand}`)]);
+    await writeMediaStorage("account", "chat", brand, bytes, "application/octet-stream");
+    expect(await statMediaStorage("account", "chat", brand)).toEqual({ mediaType });
+    // メモリではなくディスクから読んでも、同じ種類になる
+    releaseMediaStorageCache("account");
+    expect(await readMediaStorage("account", "chat", brand)).toEqual({ buf: bytes, contentType });
   });
 
   it("keeps reading files migrated into the legacy root layout", async () => {
