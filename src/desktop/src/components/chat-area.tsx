@@ -206,22 +206,34 @@ function ChatAreaBase() {
   // richMenuRevision の変化での再取得は、chatbar の返り値に revision が含まれないため
   // ここでは行わない（トークを開き直したときに再取得する）。revision を返り値に
   // 含めるのはバックエンド側の追加対応になる。
+  // 取得は 1 回きりだと、回線の一時的な失敗でリッチメニューが出ないままになる
+  //（トンネル経由では起こりうる）ため、失敗時は 1 秒おいて最大 2 回まで再試行する。
   useEffect(() => {
     if (!accountId || !activeChatId || !chat?.isOfficial) {
       setChatBar(null);
       return;
     }
     let cancelled = false;
-    void api.line
-      .getChatBar(accountId, activeChatId)
-      .then((res) => {
+    const load = async () => {
+      for (let attempt = 0; attempt < 3; attempt++) {
         if (cancelled || useStore.getState().activeChatId !== activeChatId) return;
-        if (!res.ok) return;
-        setChatBar(res.chatBar);
-      })
-      .catch(() => {
-        if (!cancelled) setChatBar(null);
-      });
+        try {
+          const res = await api.line.getChatBar(accountId, activeChatId);
+          if (cancelled || useStore.getState().activeChatId !== activeChatId) return;
+          if (res.ok && res.chatBar) {
+            setChatBar(res.chatBar);
+            return;
+          }
+        } catch {
+          // 再試行へ
+        }
+        if (attempt < 2) {
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+        }
+      }
+      if (!cancelled) setChatBar(null);
+    };
+    void load();
     return () => {
       cancelled = true;
     };
