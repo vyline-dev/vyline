@@ -105,3 +105,48 @@ test("preview request keeps the legacy thumbnail until an original video is requ
     "image",
   );
 });
+
+test("original image request keeps the saved image when it can no longer be fetched", async () => {
+  const messageId = "m-image-expired";
+  const saved = new Uint8Array([0xff, 0xd8, 0xff, 0xd9]);
+  await mediaStorage.writeMediaStorage(accountId, chatMid, messageId, saved, "image/jpeg");
+  const fetchMedia = spyOn(lineService, "fetchMessageMedia").mockRejectedValue(
+    new Error("OBS download failed: HTTP 404"),
+  );
+
+  const response = await lineRouter.request(
+    `http://localhost/${accountId}/media/${chatMid}/${messageId}?preview=0`,
+  );
+
+  expect(fetchMedia).toHaveBeenCalledTimes(1);
+  expect(response.status).toBe(200);
+  expect(response.headers.get("content-type")).toBe("image/jpeg");
+  expect(new Uint8Array(await response.arrayBuffer())).toEqual(saved);
+  expect(await mediaStorage.readMediaStorage(accountId, chatMid, messageId)).toEqual({
+    buf: saved,
+    contentType: "image/jpeg",
+  });
+});
+
+test("original image request replaces a saved preview with the original", async () => {
+  const messageId = "m-image-original";
+  const preview = new Uint8Array([0xff, 0xd8, 0xff, 0xd9]);
+  const original = new Uint8Array([0x89, 0x50, 0x4e, 0x47]);
+  await mediaStorage.writeMediaStorage(accountId, chatMid, messageId, preview, "image/jpeg");
+  spyOn(lineService, "fetchMessageMedia").mockResolvedValue({
+    bytes: original,
+    contentType: "image/png",
+  });
+
+  const response = await lineRouter.request(
+    `http://localhost/${accountId}/media/${chatMid}/${messageId}?preview=0`,
+  );
+
+  expect(new Uint8Array(await response.arrayBuffer())).toEqual(original);
+  // メモリではなくディスクから読み、古い JPEG が残っていないことを確かめる
+  mediaStorage.releaseMediaStorageCache(accountId);
+  expect(await mediaStorage.readMediaStorage(accountId, chatMid, messageId)).toEqual({
+    buf: original,
+    contentType: "image/png",
+  });
+});
