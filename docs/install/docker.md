@@ -24,7 +24,7 @@ Composeの公開ポートは **3000** です。ソース起動時のバックエ
 
 履歴とログイン情報はホスト側の `./data/`、メディアは `./storage/` に保存します。
 コンテナを再作成するときも、この2つのディレクトリを保持してください。
-バックアップは[VylineBackup](../user-guide/vyline-backup-restore.md)を使い、保存範囲を確認します。
+バックアップは[VylineBackup](../reference/vyline-backup-restore.md)を使い、保存範囲を確認します。
 
 ## 別端末から接続する
 
@@ -43,4 +43,4 @@ docker compose logs --tail=100
 
 ## 次に読む
 
-[セルフホストの詳細](../selfhosting.md) · [アップデート](../user-guide/update.md) · [macOS](./macos.md) · [Windows](./windows.md) · [Linux](./linux.md)
+[セルフホストの詳細](../selfhosting.md) · [アップデート](../how-to/update.md) · [macOS](./macos.md) · [Windows](./windows.md) · [Linux](./linux.md)

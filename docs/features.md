@@ -49,14 +49,14 @@
 
 | やりたいこと | 使う機能 | 詳しい手順 |
 | --- | --- | --- |
-| 履歴と保存済みメディアを退避、復元する | VylineBackup／チャット選択とテキストのみの復元に対応 | [バックアップと復元](user-guide/vyline-backup-restore.md) |
+| 履歴と保存済みメディアを退避、復元する | VylineBackup／チャット選択とテキストのみの復元に対応 | [バックアップと復元](reference/vyline-backup-restore.md) |
 | 設定を別環境へ引き継ぐ | 設定引継ぎZIP／認証情報とE2EE鍵は含めない | [設定引継ぎ](./setup-account-handoff-debug.md) |
-| iPhoneのローカル履歴を取り込む | 暗号化iOSバックアップからの取り込み／対応範囲に制限あり | [iOSバックアップ取り込み](user-guide/ios-backup-restore.md) |
-| アプリを更新する | 更新案内と配布物のダウンロード | [アップデート](./user-guide/update.md) |
+| iPhoneのローカル履歴を取り込む | 暗号化iOSバックアップからの取り込み／対応範囲に制限あり | [iOSバックアップ取り込み](how-to/ios-backup-restore.md) |
+| アプリを更新する | 更新案内と配布物のダウンロード | [アップデート](./how-to/update.md) |
 
 ## 自分の環境へ広げる
 
-外観は[VyTheme](./user-guide/themes.md)、別端末からの利用は[サブデバイス接続](./subdevices.md)を参照してください。
+外観は[VyTheme](./how-to/themes.md)、別端末からの利用は[サブデバイス接続](./subdevices.md)を参照してください。
 外部プログラムとの連携は[公開API](./api/openapi.md)、サーバー運用は[Docker導入](./install/docker.md)と[セルフホスト](./selfhosting.md)にまとめています。
 プラグインは設定画面（プラグイン）または管理 API（`GET /api/plugins` など）からインストール・有効化できます。1.0.2 で除去されたのは旧プラグイン基盤（vyline-plugin サブモジュール）で、現行の管理 API と設定 UI ではありません。詳しくは[プラグインシステム](./developers/plugin-system.md)を参照してください。現行配布版にプラグインストアはありません。
 
