@@ -496,15 +496,24 @@ export const bootstrapRouter = createRouter()
             },
           });
         }
-        if (cached && !preview && cached.contentType.startsWith("image/")) {
-          await removeMediaStorageEntry(accountId, chatMid, messageId);
+        let media: Awaited<ReturnType<typeof fetchMessageMedia>>;
+        try {
+          media = await fetchMessageMedia(accountId, chatMid, messageId, preview);
+        } catch (err) {
+          if (!cached) throw err;
+          // LINE 側の期限切れなどで取り直せないときは、保存済みの分を残して返す。
+          log.warn(
+            { accountId, chatMid, messageId, err },
+            "media refetch failed, serving saved copy",
+          );
+          return new Response(cached.buf as unknown as BodyInit, {
+            status: 200,
+            headers: { "Content-Type": cached.contentType, "Cache-Control": "private, no-store" },
+          });
         }
-        const { bytes, contentType } = await fetchMessageMedia(
-          accountId,
-          chatMid,
-          messageId,
-          preview,
-        );
+        const { bytes, contentType } = media;
+        // 種類が変わると保存先のファイル名も変わるため、古い分を消してから書く。
+        if (cached) await removeMediaStorageEntry(accountId, chatMid, messageId);
         // Finish the durable write before returning so logout/backup cannot race
         // the background file handle or observe a partially persisted attachment.
         await writeMediaStorage(accountId, chatMid, messageId, bytes, contentType);
