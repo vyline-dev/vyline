@@ -3,7 +3,7 @@ import { callWsUrl, isPlayablePcm } from "./useCall";
 
 describe("callWsUrl", () => {
   const url = (page: string, dev = false) => callWsUrl(new URL(page), dev, "acc/1", "s&1");
-  const path = "/line/acc%2F1/call/ws?sessionId=s%261";
+  const path = "/api/line/acc%2F1/call/ws?sessionId=s%261";
 
   test.each([
     ["Docker", "http://localhost:3000/", "ws://localhost:3000"],

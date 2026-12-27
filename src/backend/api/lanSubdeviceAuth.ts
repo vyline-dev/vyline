@@ -51,27 +51,40 @@ export function isLanAccessActive(): boolean {
   });
 }
 
-// EventSource (events/stream) はブラウザからカスタムヘッダを送れない。
-// query param はプロキシのアクセスログに残るため、そのパスに限って専用 cookie を受け付ける。
+// EventSource (events/stream) と <img>/<video>/<audio> タグ（メッセージメディア /
+// アルバムメディア / 録音ファイル / CDN スタンプ）は
+// ブラウザからカスタムヘッダを送れない。
+// query param はプロキシのアクセスログに残るため、それらのパスに限って専用 cookie を受け付ける。
 // 他ルートは従来どおりヘッダのみ。
 const SUBDEVICE_TOKEN_COOKIE = "vyline-sd-token";
 const SUBDEVICE_INSTALLATION_COOKIE = "vyline-sd-installation";
 
-function isEventsStreamRequest(path: string) {
-  return /^\/(?:api\/)?line\/[^/]+\/events\/stream$/.test(path);
+function isCookieAuthRequest(c: Context) {
+  const path = c.req.path;
+  // 録音ファイルは再生・ダウンロードで HEAD も来るため GET/HEAD を許可する。
+  if (c.req.method === "GET" || c.req.method === "HEAD") {
+    if (/^\/(?:api\/)?line\/[^/]+\/recordings\/[^/]+\/file$/.test(path)) return true;
+  }
+  if (c.req.method !== "GET") return false;
+  return (
+    /^\/(?:api\/)?line\/[^/]+\/events\/stream$/.test(path) ||
+    /^\/(?:api\/)?line\/[^/]+\/media\/[^/]+\/[^/]+$/.test(path) ||
+    /^\/(?:api\/)?line\/[^/]+\/albums\/[^/]+\/media\/[^/]+$/.test(path) ||
+    /^\/(?:api\/)?cdn\/line$/.test(path)
+  );
 }
 
 export function subdeviceInstallationId(c: Context) {
   const header = c.req.header("x-vyline-installation-id");
   if (header) return header;
-  if (isEventsStreamRequest(c.req.path)) return getCookie(c)[SUBDEVICE_INSTALLATION_COOKIE];
+  if (isCookieAuthRequest(c)) return getCookie(c)[SUBDEVICE_INSTALLATION_COOKIE];
   return undefined;
 }
 
 export function subdeviceBearer(c: Context) {
   const auth = c.req.header("authorization") ?? "";
   if (auth.startsWith("Bearer ")) return auth.slice(7).trim();
-  if (isEventsStreamRequest(c.req.path)) return getCookie(c)[SUBDEVICE_TOKEN_COOKIE] ?? "";
+  if (isCookieAuthRequest(c)) return getCookie(c)[SUBDEVICE_TOKEN_COOKIE] ?? "";
   return "";
 }
 

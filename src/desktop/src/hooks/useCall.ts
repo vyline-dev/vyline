@@ -18,7 +18,7 @@ export function callWsUrl(
 ): string {
   const scheme = page.protocol === "https:" ? "wss" : "ws";
   const host = dev ? `${page.hostname}:3001` : page.host;
-  return `${scheme}://${host}/line/${encodeURIComponent(accountId)}/call/ws?sessionId=${encodeURIComponent(sessionId)}`;
+  return `${scheme}://${host}/api/line/${encodeURIComponent(accountId)}/call/ws?sessionId=${encodeURIComponent(sessionId)}`;
 }
 
 const PCM_FRAME_BYTES = 1920; // 960 samples × 2 @ 48kHz mono 20ms

@@ -109,6 +109,33 @@ function extFromContentType(ct: string): string {
   return ".bin";
 }
 
+function sniffContentType(buf: Uint8Array): string | null {
+  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "image/jpeg";
+  if (buf.length >= 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47)
+    return "image/png";
+  if (buf.length >= 6 && buf[0] === 0x47 && buf[1] === 0x49 && buf[2] === 0x46) return "image/gif";
+  if (
+    buf.length >= 12 &&
+    buf[0] === 0x52 &&
+    buf[1] === 0x49 &&
+    buf[2] === 0x46 &&
+    buf[3] === 0x46 &&
+    buf[8] === 0x57 &&
+    buf[9] === 0x45 &&
+    buf[10] === 0x42 &&
+    buf[11] === 0x50
+  )
+    return "image/webp";
+  if (buf.length >= 8 && buf[4] === 0x66 && buf[5] === 0x74 && buf[6] === 0x79 && buf[7] === 0x70)
+    return "video/mp4";
+  return null;
+}
+
+function effectiveContentType(buf: Uint8Array, contentType: string): string {
+  if (contentType && contentType !== "application/octet-stream") return contentType;
+  return sniffContentType(buf) ?? contentType ?? "application/octet-stream";
+}
+
 function contentTypeFromFilename(name: string): string {
   if (name.endsWith(".jpg") || name.endsWith(".jpeg")) return "image/jpeg";
   if (name.endsWith(".png")) return "image/png";
@@ -158,7 +185,7 @@ export async function readMediaStorage(
   const mem = memory.get(memKey);
   if (mem && Date.now() - mem.at < MEMORY_TTL_MS) {
     mem.at = Date.now();
-    return { buf: mem.buf, contentType: mem.contentType };
+    return { buf: mem.buf, contentType: effectiveContentType(mem.buf, mem.contentType) };
   }
   const h = key(accountId, chatMid, messageId);
 
@@ -187,7 +214,7 @@ export async function readMediaStorage(
   if (!hit) return null;
 
   const buf = new Uint8Array(await readFile(hit));
-  const contentType = contentTypeFromFilename(hit);
+  const contentType = effectiveContentType(buf, contentTypeFromFilename(hit));
   remember(memKey, buf, contentType);
   return { buf, contentType };
 }
@@ -271,6 +298,7 @@ export async function writeMediaStorage(
   contentType: string,
 ): Promise<void> {
   try {
+    contentType = effectiveContentType(buf, contentType);
     const path = diskPath(accountId, chatMid, messageId, contentType);
     // 読み側が書き込み途中のファイルを掴まないよう原子的に置く。
     await writeBinaryAtomic(path, buf);

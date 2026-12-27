@@ -63,3 +63,45 @@ describe("LAN_ACCESS module value (subprocess)", () => {
     expect(runLanAccess({ VYLINE_HOST: "0.0.0.0", VYLINE_CONTAINER: "1" })).toBe("false");
   });
 });
+
+describe("subdevice cookie auth routes", () => {
+  const cookie = "vyline-sd-token=tok; vyline-sd-installation=inst";
+  const ctx = (method: string, path: string) =>
+    ({
+      req: {
+        method,
+        path,
+        raw: { headers: new Headers({ cookie }) },
+        header: (name: string) => (name.toLowerCase() === "cookie" ? cookie : undefined),
+      },
+    }) as never;
+
+  test("accepts cookie auth on read-only media routes", async () => {
+    const { subdeviceBearer, subdeviceInstallationId } = await import("./lanSubdeviceAuth.js");
+    for (const [method, path] of [
+      ["GET", "/api/line/main/events/stream"],
+      ["GET", "/api/line/main/media/chat1/msg1"],
+      ["GET", "/api/line/main/albums/album1/media/oid1"],
+      ["GET", "/api/cdn/line"],
+      ["GET", "/api/line/main/recordings/rec1/file"],
+      ["HEAD", "/api/line/main/recordings/rec1/file"],
+    ] as const) {
+      expect(subdeviceBearer(ctx(method, path))).toBe("tok");
+      expect(subdeviceInstallationId(ctx(method, path))).toBe("inst");
+    }
+  });
+
+  test("rejects cookie auth on other routes and methods", async () => {
+    const { subdeviceBearer, subdeviceInstallationId } = await import("./lanSubdeviceAuth.js");
+    for (const [method, path] of [
+      ["GET", "/api/line/main/messages"],
+      ["POST", "/api/line/main/media/chat1/msg1"],
+      ["POST", "/api/cdn/line"],
+      ["HEAD", "/api/line/main/media/chat1/msg1"],
+      ["GET", "/api/settings"],
+    ] as const) {
+      expect(subdeviceBearer(ctx(method, path))).toBe("");
+      expect(subdeviceInstallationId(ctx(method, path))).toBeUndefined();
+    }
+  });
+});
