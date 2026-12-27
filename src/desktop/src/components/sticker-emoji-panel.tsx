@@ -469,7 +469,7 @@ export function StickerEmojiPanel({
           });
         }}
         className={cn(
-          "flex aspect-square items-center justify-center rounded-xl p-1 transition-colors active:scale-95",
+          "flex aspect-square w-full items-center justify-center rounded-xl p-1 transition-colors active:scale-95",
           dimmed ? "cursor-not-allowed opacity-55" : "hover:bg-[var(--vy-surface-2)]",
         )}
       >
@@ -728,7 +728,7 @@ export function StickerEmojiPanel({
                     setMenu({ x: e.clientX, y: e.clientY, fav: f });
                   }}
                   className={cn(
-                    "flex aspect-square items-center justify-center rounded-xl p-0.5 transition-colors active:scale-95",
+                    "flex aspect-square w-full items-center justify-center rounded-xl p-0.5 transition-colors active:scale-95",
                     dimmed ? "cursor-not-allowed opacity-55" : "hover:bg-[var(--vy-surface-2)]",
                   )}
                 >
