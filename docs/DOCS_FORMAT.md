@@ -32,7 +32,7 @@ review_interval_days: 90
 - `last_reviewed`: 内容を確認した日（YYYY-MM-DD）。内容を確認または変更した日に更新する。
 - `review_interval_days`: 次の確認までの日数。重要なページ（はじめに、インストール、アップデート）は 90 日、既定は 180 日。省略した場合は 180 日。
 - フロントマターは公開サイトには表示されない（サイト生成時に取り除く）。
-- 期限を過ぎたページがあると CI（`bun run docs:freshness`）が失敗する。内容を確認して `last_reviewed` を今日の日付に更新すること。
+- 期限を過ぎたページがあると、週 1 回の定期実行（`docs-freshness.yml`、手元では `bun run docs:freshness`）が失敗する。内容を確認して `last_reviewed` を今日の日付に更新すること。
 - 新しいページに `last_reviewed` を付けるかは、そのページが重要な場合に限る。すべてのページに付ける必要はない。
 
 ## テンプレート

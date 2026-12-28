@@ -28,7 +28,6 @@ jobs:
           lycheeVersion: v0.18.1
           args: --config lychee.toml --offline --include-fragments "**/*.md"
           fail: true
-      - run: bun run docs:freshness
 
   typecheck:
     name: TypeScript
