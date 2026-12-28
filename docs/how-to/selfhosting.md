@@ -15,7 +15,7 @@ docker compose up -d --build
 ```
 
 ブラウザで `http://localhost:3000` を開くとVylineが起動します（Compose配布時）。
-初回導入の手順は[Docker導入ガイド](./install/docker.md)にまとめています。
+初回導入の手順は[Docker導入ガイド](../install/docker.md)にまとめています。
 **注意**: デフォルトではホストマシン（`127.0.0.1`）からのみアクセス可能です。スマホなどから使う場合は、[遠隔アクセス](#3-遠隔アクセス--tailscale)の手順に従ってください。
 
 ### 永続化されるデータ
@@ -320,6 +320,6 @@ curl -i http://127.0.0.1:3000/api/auth/accounts
 
 ## 参考
 
-- [docs/development.md](./development.md) — 環境変数一覧
-- [docs/distribution.md](./distribution.md) — 配布 / リリース
-- [../Dockerfile](../Dockerfile) / [../docker-compose.yml](../docker-compose.yml) — 構成ファイル
+- [docs/how-to/development.md](development.md) — 環境変数一覧
+- [docs/how-to/distribution.md](distribution.md) — 配布 / リリース
+- [../Dockerfile](../../Dockerfile) / [../docker-compose.yml](../../docker-compose.yml) — 構成ファイル

@@ -31,4 +31,4 @@ Mac上の[Docker](./docker.md)、または自分で管理するWindows/Linuxサ�
 
 ## 次に読む
 
-[ログインと初回設定](../start-here.md#ログインと初回設定) · [更新する](../how-to/update.md) · [Windows](./windows.md) · [Linux](./linux.md) · [Docker](./docker.md)
+[ログインと初回設定](../tutorials/start-here.md#ログインと初回設定) · [更新する](../how-to/update.md) · [Windows](./windows.md) · [Linux](./linux.md) · [Docker](./docker.md)

@@ -50,4 +50,4 @@ bun run vyl snapshot create before-fix
 ## 関連ドキュメント
 
 - [vyl CLI](../../docs/developers/vyl-cli.md)
-- [開発ガイド](../../docs/development.md)
+- [開発ガイド](../../docs/how-to/development.md)

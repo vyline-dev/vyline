@@ -8,22 +8,22 @@ Vyline の文書は「現在仕様」「調査記録」「作業計画」を混�
 
 | 領域 | 正本 | 補足 |
 | --- | --- | --- |
-| ユーザー向け入口 | `README.src.md` / `README.en.src.md`, `docs/start-here.md` | README生成物は直接編集しない |
-| 機能一覧 | `docs/features.md` / `docs/features.en.md`, `docs/feature-capabilities.md` | 利用者向け案内と検証Evidenceを分ける |
+| ユーザー向け入口 | `README.src.md` / `README.en.src.md`, `docs/tutorials/start-here.md` | README生成物は直接編集しない |
+| 機能一覧 | `docs/reference/features.md` / `docs/reference/features.en.md`, `docs/reference/feature-capabilities.md` | 利用者向け案内と検証Evidenceを分ける |
 | リリース基準・履歴 | `docs/changes/releases.md`, `CHANGELOG.md` | 現行基準はv1.2.4、古い仕様はhistoryへ |
 | OS別インストール | `docs/install/` | READMEと導入ツアーはこの手順へ案内 |
 | 公開ドキュメントサイト | `website/`, `scripts/build-landing.ts` | 明示した公開リストからMarkdownを生成／解析と作業計画は検索に混ぜない |
 | プライバシーとデータ | `docs/explanation/privacy-and-data.md` | 保存先・AI送信・サポートログの注意 |
-| 機能の検証状態 | `docs/feature-capabilities.md` | `verified / partial / unverified / unsupported` の定義もここ |
-| アーキテクチャ | `docs/architecture.md` | 実コードと食い違う場合はコードを再確認して更新 |
-| 開発手順 | `docs/developers/index.md`, `docs/development.md`, `docs/CONTRIBUTING.md` | 人間向け |
+| 機能の検証状態 | `docs/reference/feature-capabilities.md` | `verified / partial / unverified / unsupported` の定義もここ |
+| アーキテクチャ | `docs/explanation/architecture.md` | 実コードと食い違う場合はコードを再確認して更新 |
+| 開発手順 | `docs/developers/index.md`, `docs/how-to/development.md`, `docs/CONTRIBUTING.md` | 人間向け |
 | AI 作業ルーティング | `AGENTS.md`, `docs/developers/for-ai.md` | `AGENTS.md` が必須ルール、`for-ai.md` は短い router |
 | API 仕様 | `src/backend/api/`, `docs/reference/api/openapi.md` | BFF 実装との整合を必ず確認 |
-| LINE RPC 対応 | `packages/protocol/src/dictionary/rpcMap.ts`, `docs/reference/protocol/dictionary.md`, `docs/api-rpc-mapping.md` | RPC 名・path・consumer chain の根拠 |
+| LINE RPC 対応 | `packages/protocol/src/dictionary/rpcMap.ts`, `docs/reference/protocol/dictionary.md`, `docs/reference/api-rpc-mapping.md` | RPC 名・path・consumer chain の根拠 |
 | Security | `docs/explanation/security/threat-model.md`, `docs/explanation/security/forward-secrecy.md`, `docs/explanation/security/findings-2026-08-31.md`, `docs/explanation/security/e2ee-closeout.md`, `docs/explanation/security/chatstore-encryption-design.md`, `docs/explanation/security/self-key-rotation-design.md` | 個別の過去調査は analysis へ |
-| Performance | `docs/performance.md` | ベンチマーク条件と結果を併記 |
-| 配布 / 更新 | `docs/distribution.md`, `docs/how-to/update.md` | 配布者向けと利用者向けを分離 |
-| Self-host | `docs/selfhosting.md`, `docs/deployment/docker.md` | 運用と Docker 手順 |
+| Performance | `docs/explanation/performance.md` | ベンチマーク条件と結果を併記 |
+| 配布 / 更新 | `docs/how-to/distribution.md`, `docs/how-to/update.md` | 配布者向けと利用者向けを分離 |
+| Self-host | `docs/how-to/selfhosting.md`, `docs/deployment/docker.md` | 運用と Docker 手順 |
 | 調査履歴 | `docs-internal/analysis/` | 現在仕様の正本にはしない |
 | 進捗 / 計画 | `docs-internal/tasks/STATUS.md`, `docs-internal/tasks/PHASES.md`, `docs-internal/tasks/` | 実装済み断言の根拠にはしない |
 | セッション記録 | `docs-internal/sessions/`, `docs-internal/reports/` | 歴史記録／現在仕様と区別する |
@@ -31,6 +31,7 @@ Vyline の文書は「現在仕様」「調査記録」「作業計画」を混�
 
 ## フォルダの役割
 
+- `tutorials/`: はじめに、初めての操作。クライアントを初めて使う人・プロジェクトに初めて参加する人の入口。
 - `how-to/`: 目的別の手順（〜するには）。利用者がすでに使っていて、1つの目標を達成したいときの案内。
 - `explanation/`: 背景と文脈。なぜそうなっているか、設計の理由。
 - `reference/`: 技術的な記述（仕様）。何がどうなっているか。

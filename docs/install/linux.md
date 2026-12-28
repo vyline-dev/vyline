@@ -43,4 +43,4 @@ sha256sum Vyline-linux-x64-1.2.4.tar.gz
 
 ## 次に読む
 
-[ログインと初回設定](../start-here.md#ログインと初回設定) · [更新する](../how-to/update.md) · [Windows](./windows.md) · [macOS](./macos.md) · [Docker](./docker.md)
+[ログインと初回設定](../tutorials/start-here.md#ログインと初回設定) · [更新する](../how-to/update.md) · [Windows](./windows.md) · [macOS](./macos.md) · [Docker](./docker.md)

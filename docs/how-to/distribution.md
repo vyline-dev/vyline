@@ -3,7 +3,7 @@
 最終更新: 2026-12-22
 
 安定版は **1.2.4** です。初回導入はOS別ガイドへ進んでください。
-[Windows](./install/windows.md) / [Linux](./install/linux.md) / [macOS](./install/macos.md) / [Docker](./install/docker.md)
+[Windows](../install/windows.md) / [Linux](../install/linux.md) / [macOS](../install/macos.md) / [Docker](../install/docker.md)
 このページでは配布の仕組みとローカルビルドを扱います。
 
 `v<version>` タグを push すると GitHub Actions が品質チェック後に Windows Setup.exe、Windows portable EXE、macOS（Apple Silicon / Intel）ZIP、Linux x64 tar.gz、SHA-256チェックサム、GHCR Docker imageを作成します。なお、GHCR の `latest` はタグの push 時だけでなく `main` への push でも更新されます（`.github/workflows/container.yml`）。Dockerはlinux/amd64とlinux/arm64を各ネイティブRunnerでビルドし、単一のマルチアーキテクチャmanifestとして公開します。
@@ -41,7 +41,7 @@ Vyline には、同じ PC にインストールされた公式 LINE Desktop ア�
 
 ### Privacy policy
 
-このプログラムは、ユーザーまたはインストール・操作する人が明示的に求めた場合を除き、他のネットワークシステムへ情報を転送しません。詳細は[プライバシーとデータ](./explanation/privacy-and-data.md)をご覧ください。
+このプログラムは、ユーザーまたはインストール・操作する人が明示的に求めた場合を除き、他のネットワークシステムへ情報を転送しません。詳細は[プライバシーとデータ](../explanation/privacy-and-data.md)をご覧ください。
 
 ## OS別の利用方法
 

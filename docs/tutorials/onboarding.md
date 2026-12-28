@@ -20,11 +20,11 @@
 
 ## Day 0 — 読む（この順）
 
-1. [AGENTS.md](../AGENTS.md) — プロジェクト方針・編集範囲
-2. [README.md](./README.md) — ドキュメント索引
-3. [architecture.md](./architecture.md) — 層と依存方向
-4. [CONTRIBUTING.md](./CONTRIBUTING.md) — 機能追加フロー
-5. [reference/protocol/dictionary.md](./reference/protocol/dictionary.md) — RPC の探し方
+1. [AGENTS.md](../../AGENTS.md) — プロジェクト方針・編集範囲
+2. [README.md](../README.md) — ドキュメント索引
+3. [architecture.md](../explanation/architecture.md) — 層と依存方向
+4. [CONTRIBUTING.md](../CONTRIBUTING.md) — 機能追加フロー
+5. [reference/protocol/dictionary.md](../reference/protocol/dictionary.md) — RPC の探し方
 6. 関心中の機能なら `docs-internal/analysis/` の該当メモ
 
 ---

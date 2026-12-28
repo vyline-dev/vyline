@@ -80,7 +80,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "/acct/lp/lgn/sq/v1",
       ],
     },
-    analysisDocs: ["docs/login-flow.md", "docs-internal/analysis/login-qr.md"],
+    analysisDocs: ["docs/reference/login-flow.md", "docs-internal/analysis/login-qr.md"],
   },
 
   "login-email": {
@@ -109,7 +109,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "e2eeData",
       ],
     },
-    analysisDocs: ["docs/login-flow.md", "docs-internal/analysis/login-email.md"],
+    analysisDocs: ["docs/reference/login-flow.md", "docs-internal/analysis/login-email.md"],
   },
 
   "headers-transport": {
@@ -141,7 +141,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
       ],
     },
     analysisDocs: [
-      "docs/login-flow.md",
+      "docs/reference/login-flow.md",
       "docs-internal/analysis/headers-transport.md",
       "docs/tools/desktop-delta.md",
     ],
@@ -169,7 +169,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "e2eeKeys",
       ],
     },
-    analysisDocs: ["docs/login-flow.md", "docs-internal/analysis/e2ee-keys.md"],
+    analysisDocs: ["docs/reference/login-flow.md", "docs-internal/analysis/e2ee-keys.md"],
   },
 
   "e2ee-send": {
@@ -196,7 +196,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
     },
     analysisDocs: [
       "docs-internal/analysis/e2ee-send.md",
-      "docs/login-flow.md",
+      "docs/reference/login-flow.md",
       "source/desktop/recovered/src/native/sendMessage/README.md",
     ],
   },
@@ -223,7 +223,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "BAD_DECRYPT",
       ],
     },
-    analysisDocs: ["docs-internal/analysis/e2ee-decrypt.md", "docs/login-flow.md"],
+    analysisDocs: ["docs-internal/analysis/e2ee-decrypt.md", "docs/reference/login-flow.md"],
   },
 
   "talk-send": {
@@ -242,7 +242,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
       binaries: ["LINE.exe"],
       searchStrings: ["sendMessage", "unsendMessage", "/S4", "TalkService", "markAsRead"],
     },
-    analysisDocs: ["docs-internal/analysis/talk-send.md", "docs/login-flow.md"],
+    analysisDocs: ["docs-internal/analysis/talk-send.md", "docs/reference/login-flow.md"],
   },
 
   "profile-self": {

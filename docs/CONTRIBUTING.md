@@ -46,7 +46,7 @@ bun run typecheck
 bun run dev   # backend :3001 + frontend :5173
 ```
 
-詳細: [development.md](./development.md)
+詳細: [development.md](how-to/development.md)
 
 ### Git フック（pre-push）
 
@@ -56,7 +56,7 @@ bun run dev   # backend :3001 + frontend :5173
 
 Vyline の推奨開発方式は **`1 task = 1 branch = 1 git worktree`** です。複数のAIエージェント、人間、IDEが同時に作業する場合も、repository全体をコピーせずタスクごとにworktreeを分離してください。
 
-標準配置、作成・削除手順、競合時の扱いは [development-worktrees.md](./development-worktrees.md) を参照してください。
+標準配置、作成・削除手順、競合時の扱いは [development-worktrees.md](how-to/development-worktrees.md) を参照してください。
 
 ---
 
@@ -156,8 +156,8 @@ bun run typecheck
 
 | ドキュメント                                       | 内容                       |
 | -------------------------------------------------- | -------------------------- |
-| [onboarding.md](./onboarding.md)                   | 新規参入チェックリスト     |
-| [architecture.md](./architecture.md)               | 層構造                     |
+| [onboarding.md](tutorials/onboarding.md)                   | 新規参入チェックリスト     |
+| [architecture.md](explanation/architecture.md)               | 層構造                     |
 | [reference/protocol/dictionary.md](./reference/protocol/dictionary.md) | RPC 辞書                   |
 | [tools/desktop-delta.md](./tools/desktop-delta.md) | Desktop 更新時の差分調査   |
 | [../AGENTS.md](../AGENTS.md)                       | エージェント向け全体ガイド |

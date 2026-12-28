@@ -4,7 +4,7 @@
 
 Vyline のドキュメントはすべてこの `docs/` にあります。入口は読む人ごとに分かれています。
 
-- 使う人: [start-here.md](./start-here.md)
+- 使う人: [start-here.md](tutorials/start-here.md)
 - 開発者: [developers/index.md](./developers/index.md)
 - AI エージェント: [../AGENTS.md](../AGENTS.md)、続けて [developers/for-ai.md](./developers/for-ai.md)
 
@@ -14,12 +14,12 @@ Vyline のドキュメントはすべてこの `docs/` にあります。入口�
 
 | ドキュメント | 内容 |
 | --- | --- |
-| [start-here.md](./start-here.md) | 導入から最初の設定まで |
+| [start-here.md](tutorials/start-here.md) | 導入から最初の設定まで |
 | [install/windows.md](./install/windows.md) / [linux.md](./install/linux.md) / [macos.md](./install/macos.md) | OS 別の導入 |
 | [install/docker.md](./install/docker.md) | Docker でサーバーを立ててブラウザで使う |
 | [install/cli.md](./install/cli.md) | Bun と `vyl` で起動する（全 OS 共通） |
-| [features.md](./features.md) / [features.en.md](./features.en.md) | 機能の案内と制限 |
-| [feature-capabilities.md](./feature-capabilities.md) | 機能ごとの実装・検証状況 |
+| [features.md](reference/features.md) / [features.en.md](reference/features.en.md) | 機能の案内と制限 |
+| [feature-capabilities.md](reference/feature-capabilities.md) | 機能ごとの実装・検証状況 |
 | [how-to/update.md](./how-to/update.md) | アップデート |
 | [how-to/themes.md](./how-to/themes.md) | テーマの作り方 |
 | [explanation/animation-modes.md](./explanation/animation-modes.md) | アニメーションモード |
@@ -30,23 +30,23 @@ Vyline のドキュメントはすべてこの `docs/` にあります。入口�
 | [explanation/error-handling.md](./explanation/error-handling.md) / [English](./explanation/error-handling.en.md) | エラー表示と復旧 |
 | [explanation/privacy-and-data.md](./explanation/privacy-and-data.md) / [English](./explanation/privacy-and-data.en.md) | データ保存、AI、サポートログの注意 |
 | [how-to/custom-client.md](./how-to/custom-client.md) | カスタムクライアントの作り方 |
-| [setup-account-handoff-debug.md](./setup-account-handoff-debug.md) | Setup、設定の引継ぎ、診断ログ |
-| [subdevices.md](./subdevices.md) | サブデバイス接続 |
-| [openchat-square.md](./openchat-square.md) / [English](./openchat-square.en.md) | OpenChat / Square（Beta） |
-| [ai-agent-beta.md](./ai-agent-beta.md) | Agent I（Beta） |
-| [i18n.md](./i18n.md) / [English](./i18n.en.md) | UI の多言語対応 |
+| [setup-account-handoff-debug.md](reference/setup-account-handoff-debug.md) | Setup、設定の引継ぎ、診断ログ |
+| [subdevices.md](how-to/subdevices.md) | サブデバイス接続 |
+| [openchat-square.md](reference/openchat-square.md) / [English](reference/openchat-square.en.md) | OpenChat / Square（Beta） |
+| [ai-agent-beta.md](reference/ai-agent-beta.md) | Agent I（Beta） |
+| [i18n.md](how-to/i18n.md) / [English](how-to/i18n.en.md) | UI の多言語対応 |
 | [changes/releases.md](./changes/releases.md) / [English](./changes/releases.en.md) | リリース履歴と基準版 |
-| [maintainers.md](./maintainers.md) / [English](./maintainers.en.md) | メンテナーと支援 |
+| [maintainers.md](explanation/maintainers.md) / [English](explanation/maintainers.en.md) | メンテナーと支援 |
 
 ## 運用する
 
 | ドキュメント | 内容 |
 | --- | --- |
-| [selfhosting.md](./selfhosting.md) | セルフホストとデータ永続化 |
+| [selfhosting.md](how-to/selfhosting.md) | セルフホストとデータ永続化 |
 | [deployment/docker.md](./deployment/docker.md) | Docker Compose の環境変数と更新 |
 | [deployment/container-builds.md](./deployment/container-builds.md) | コンテナイメージの CI |
-| [distribution.md](./distribution.md) | 配布、アップデーター、リリース手順 |
-| [versioning.md](./versioning.md) | プロダクトと workspace のバージョン |
+| [distribution.md](how-to/distribution.md) | 配布、アップデーター、リリース手順 |
+| [versioning.md](reference/versioning.md) | プロダクトと workspace のバージョン |
 | [explanation/security/threat-model.md](./explanation/security/threat-model.md) | 信頼境界と攻撃面 |
 | [explanation/security/forward-secrecy.md](./explanation/security/forward-secrecy.md) | E2EE に前方秘匿性がないことと緩和策 |
 | [explanation/security/findings-2026-08-31.md](./explanation/security/findings-2026-08-31.md) | 2026-08-31 のセキュリティ監査結果 |
@@ -63,21 +63,21 @@ Vyline のドキュメントはすべてこの `docs/` にあります。入口�
 | [reference/api/public-api.md](./reference/api/public-api.md) | アカウント固定の API トークンと HTTPS 運用 |
 | [reference/api/mcp.md](./reference/api/mcp.md) | 読み取り専用の MCP Server |
 | [reference/api/media-batch.md](./reference/api/media-batch.md) | 複数メディアの一括送信 |
-| [api-rpc-mapping.md](./api-rpc-mapping.md) | BFF API と LINE RPC の対応 |
-| [theme-api.md](./theme-api.md) | VyTheme API |
+| [api-rpc-mapping.md](reference/api-rpc-mapping.md) | BFF API と LINE RPC の対応 |
+| [theme-api.md](reference/theme-api.md) | VyTheme API |
 
 ## 開発する
 
 | ドキュメント | 内容 |
 | --- | --- |
 | [developers/index.md](./developers/index.md) | 開発者向けの読む順序 |
-| [onboarding.md](./onboarding.md) | 初日のチェックリスト |
-| [architecture.md](./architecture.md) | 層構造とデータフロー |
+| [onboarding.md](tutorials/onboarding.md) | 初日のチェックリスト |
+| [architecture.md](explanation/architecture.md) | 層構造とデータフロー |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | 機能追加の流れ（辞書 → Desktop → domain → BFF） |
-| [development.md](./development.md) | 開発コマンドと環境変数 |
-| [development-worktrees.md](./development-worktrees.md) | 1 task = 1 branch = 1 git worktree |
-| [performance.md](./performance.md) | 起動時間・CPU・メモリの計測 |
-| [login-flow.md](./login-flow.md) | QR / Email E2EE ログイン |
+| [development.md](how-to/development.md) | 開発コマンドと環境変数 |
+| [development-worktrees.md](how-to/development-worktrees.md) | 1 task = 1 branch = 1 git worktree |
+| [performance.md](explanation/performance.md) | 起動時間・CPU・メモリの計測 |
+| [login-flow.md](reference/login-flow.md) | QR / Email E2EE ログイン |
 | [developers/multi-account.md](./developers/multi-account.md) | 複数アカウントのデータ分離 |
 | [developers/vyl-cli.md](./developers/vyl-cli.md) | `vyl` CLI |
 | [developers/backend-cli.md](./developers/backend-cli.md) | GUI なしでアカウント・履歴・既読を操作する `bun run cli` |

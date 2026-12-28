@@ -4,13 +4,13 @@ export const release = `${repository}/releases/tag/v${version}`;
 export const download = (name: string) => `${repository}/releases/download/v${version}/${name}`;
 
 export const documents = [
-  ["docs/start-here.md", "はじめに", "Vylineを使い始める", "導入から最初の設定まで"],
+  ["docs/tutorials/start-here.md", "はじめに", "Vylineを使い始める", "導入から最初の設定まで"],
   ["docs/install/cli.md", "インストール", "Bunとvyl CLI", "全OS共通のコマンド起動と登録"],
   ["docs/install/windows.md", "インストール", "Windows", "Setupとポータブル版の導入"],
   ["docs/install/linux.md", "インストール", "Linux", "x64配布版の展開と起動"],
   ["docs/install/macos.md", "インストール", "macOS", "Apple Silicon / Intel向けローカルアプリ"],
   ["docs/install/docker.md", "インストール", "Docker / Web", "サーバーを立ててブラウザで使う"],
-  ["docs/features.md", "使い方", "機能を知る", "会話、外観、アカウント、データ管理"],
+  ["docs/reference/features.md", "使い方", "機能を知る", "会話、外観、アカウント、データ管理"],
   ["docs/how-to/themes.md", "使い方", "テーマを作る", "VyThemeと表示のカスタマイズ"],
   [
     "docs/reference/vyline-backup-restore.md",
@@ -24,7 +24,7 @@ export const documents = [
     "iOSの履歴取り込み",
     "暗号化ローカルバックアップからの復元",
   ],
-  ["docs/setup-account-handoff-debug.md", "データ", "引継ぎと診断", "設定の移行と診断ログ"],
+  ["docs/reference/setup-account-handoff-debug.md", "データ", "引継ぎと診断", "設定の移行と診断ログ"],
   [
     "docs/explanation/error-handling.md",
     "運用",
@@ -38,11 +38,11 @@ export const documents = [
     "保存先、AIへの送信、利用前の注意",
   ],
   ["docs/how-to/update.md", "運用", "アップデート", "データを守って更新する"],
-  ["docs/subdevices.md", "運用", "別の端末で使う", "ペアリングと遠隔アクセス"],
-  ["docs/selfhosting.md", "運用", "セルフホスト", "永続化と接続の詳しい設定"],
-  ["docs/feature-capabilities.md", "開発", "機能の検証状況", "実装と実LINE環境での検証を区別する"],
+  ["docs/how-to/subdevices.md", "運用", "別の端末で使う", "ペアリングと遠隔アクセス"],
+  ["docs/how-to/selfhosting.md", "運用", "セルフホスト", "永続化と接続の詳しい設定"],
+  ["docs/reference/feature-capabilities.md", "開発", "機能の検証状況", "実装と実LINE環境での検証を区別する"],
   ["docs/developers/index.md", "開発", "開発に参加する", "環境構築とコードの入口"],
-  ["docs/architecture.md", "開発", "アーキテクチャ", "フロントエンドからプロトコルまで"],
+  ["docs/explanation/architecture.md", "開発", "アーキテクチャ", "フロントエンドからプロトコルまで"],
   ["docs/reference/api/openapi.md", "開発", "公開API", "HTTP APIとOpenAPIの参照"],
   ["docs/CONTRIBUTING.md", "開発", "コントリビューション", "実装、調査、レビューの進め方"],
   [
@@ -52,9 +52,9 @@ export const documents = [
     "LINE通信の呼び出しとDesktopの検証根拠を辿る",
   ],
   ["docs/developers/vyl-cli.md", "開発", "vyl CLIリファレンス", "開発・診断・登録コマンドを調べる"],
-  ["docs/development.md", "開発", "開発環境とコマンド", "環境変数と日々の開発手順を確認する"],
+  ["docs/how-to/development.md", "開発", "開発環境とコマンド", "環境変数と日々の開発手順を確認する"],
   [
-    "docs/login-flow.md",
+    "docs/reference/login-flow.md",
     "開発",
     "旧実装のログインフロー",
     "Go + Wails時代の記録。現行実装ではなく参考資料",

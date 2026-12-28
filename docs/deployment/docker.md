@@ -46,7 +46,7 @@ docker compose up -d
 - 初回ログイン（QR / メール）はブラウザから行う。
   セッションは `data/accounts/<accountId>/credentials.json` に保存されるため、ボリュームの永続化が必須。（旧 `data/tokens.json` は読み込み・移行互換のみ）
 - E2EE 鍵など機密データを含むため `data/` を公開リポジトリやイメージに含めないこと。
-- Tailscale から使う場合は、設定は既定のまま `tailscale serve` を使います（[手順](../selfhosting.md#docker-で動かす場合)）。
-- LAN の端末の登録（QR）は、Docker では使えません。使う場合は[ソースから起動](../subdevices.md)してください。
+- Tailscale から使う場合は、設定は既定のまま `tailscale serve` を使います（[手順](../how-to/selfhosting.md#docker-で動かす場合)）。
+- LAN の端末の登録（QR）は、Docker では使えません。使う場合は[ソースから起動](../how-to/subdevices.md)してください。
 
-遠隔から使うときの注意点は [セルフホストガイド](../selfhosting.md) を参照してください。
+遠隔から使うときの注意点は [セルフホストガイド](../how-to/selfhosting.md) を参照してください。

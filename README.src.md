@@ -24,7 +24,7 @@
   <img alt="database SQLite" src="https://img.shields.io/badge/database-SQLite-003B57?style=flat-square" />
 </p>
 
-<p align="center"><a href="https://vyline-dev.github.io/vyline/#start">導入ツアー</a> · <a href="docs/features.md">機能を知る</a> · <a href="https://vyline-dev.github.io/vyline/#docs">目的からドキュメントを探す</a> · <a href="links/">関連リポジトリ</a></p>
+<p align="center"><a href="https://vyline-dev.github.io/vyline/#start">導入ツアー</a> · <a href="docs/reference/features.md">機能を知る</a> · <a href="https://vyline-dev.github.io/vyline/#docs">目的からドキュメントを探す</a> · <a href="links/">関連リポジトリ</a></p>
 
 > [!CAUTION]
 > VylineはLINE株式会社およびLY Corporationとは関係のない非公式クライアントです。利用規約やアカウント、データに関するリスクを理解したうえで使用してください。[プライバシーとデータ](docs/explanation/privacy-and-data.md)
@@ -45,7 +45,7 @@ VylineはLINEのトークを送受信・管理するオープンソースクラ�
 - **データとサポート**: VylineBackup、Snapshot、履歴取り込み、診断ログ、Agent Iサポート
 - **運用と拡張**: 複数アカウント、サブデバイス、公開API、CLI、Dockerセルフホスト
 
-詳細と制限は[機能ガイド](docs/features.md)、機能ごとの検証状況は[機能検証表](docs/feature-capabilities.md)を参照してください。実装の有無と実LINE環境での検証済みは区別しています。
+詳細と制限は[機能ガイド](docs/reference/features.md)、機能ごとの検証状況は[機能検証表](docs/reference/feature-capabilities.md)を参照してください。実装の有無と実LINE環境での検証済みは区別しています。
 
 ## はじめる
 
@@ -60,7 +60,7 @@ VylineはLINEのトークを送受信・管理するオープンソースクラ�
 
 コマンドから始めるなら、Windows・macOS・Linuxで共通の **Bun + vyl CLI** が使えます。[vylを登録して起動する](docs/install/cli.md)
 
-導入後は[ログインと初回設定](docs/start-here.md#ログインと初回設定)へ。更新前は[アップデートガイド](docs/how-to/update.md)を確認してください。
+導入後は[ログインと初回設定](docs/tutorials/start-here.md#ログインと初回設定)へ。更新前は[アップデートガイド](docs/how-to/update.md)を確認してください。
 配布物の整合性は[SHA256SUMS.txt](https://github.com/vyline-dev/vyline/releases/download/v1.2.5/SHA256SUMS.txt)で確認できます。
 
 ## 利用前の注意
@@ -71,12 +71,12 @@ VylineはLINEの公式アプリではありません。外部サーバー利用�
 
 | 知りたいこと | ドキュメント |
 | --- | --- |
-| できること | [機能ガイド](docs/features.md) |
-| セットアップとFAQ | [使い始める](docs/start-here.md) |
-| Windows・macOS・Linux・Docker配布 | [配布ガイド](docs/distribution.md) |
+| できること | [機能ガイド](docs/reference/features.md) |
+| セットアップとFAQ | [使い始める](docs/tutorials/start-here.md) |
+| Windows・macOS・Linux・Docker配布 | [配布ガイド](docs/how-to/distribution.md) |
 | Bunとvyl CLIを登録して起動する | [CLI導入ガイド](docs/install/cli.md) |
 | API | [OpenAPI・公開API](docs/reference/api/openapi.md) |
-| 開発への参加 | [コントリビューション](docs/CONTRIBUTING.md) · [メンテナー募集](docs/maintainers.md) |
+| 開発への参加 | [コントリビューション](docs/CONTRIBUTING.md) · [メンテナー募集](docs/explanation/maintainers.md) |
 | v0.5.0など過去仕様 | [リリース履歴](docs/changes/releases.md) |
 | すべてのドキュメント | [ドキュメント索引](docs/README.md) |
 

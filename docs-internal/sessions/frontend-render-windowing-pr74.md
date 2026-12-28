@@ -117,5 +117,5 @@ Chrome プロファイリング（localhost:5173）で検出されたフロン�
 - **AGENTS.md**: `E:\projects\Vyline\AGENTS.md`
 - **STATUS.md**: `E:\projects\Vyline\docs/tasks/STATUS.md`
 - **PHASES.md**: `E:\projects\Vyline\docs/tasks/PHASES.md`
-- **アーキテクチャ**: `E:\projects\Vyline\docs/architecture.md`
-- **開発コマンド**: `E:\projects\Vyline\docs/development.md`
+- **アーキテクチャ**: `E:\projects\Vyline\docs/explanation/architecture.md`
+- **開発コマンド**: `E:\projects\Vyline\docs/how-to/development.md`

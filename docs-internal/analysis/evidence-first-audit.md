@@ -134,11 +134,11 @@ OPENAPI_ONLY:   GET /line/{accountId}/call/ws
 - `docs/reference/protocol/dictionary.md`
   - `/S4`, `/RE4`, `/SQ1` の boundary と Desktop evidence/hash を更新。
   - stale profile/contact route を修正。
-- `docs/CONTRIBUTING.md`, `docs/architecture.md`, `docs/onboarding.md`
+- `docs/CONTRIBUTING.md`, `docs/explanation/architecture.md`, `docs/tutorials/onboarding.md`
   - stale call dummy 記述を現 call chain に合わせて修正。
-- `docs/feature-capabilities.md`
+- `docs/reference/feature-capabilities.md`
   - 全機能の capability matrix を追加。
-- `docs/api-rpc-mapping.md`
+- `docs/reference/api-rpc-mapping.md`
   - BFF / service / RPC / type / transport mapping を追加。
 
 ## Executable evidence
@@ -258,6 +258,6 @@ backend/src/service/lineService.readReceipts.test.ts
 
 ## Related docs
 
-- `docs/feature-capabilities.md`
-- `docs/api-rpc-mapping.md`
+- `docs/reference/feature-capabilities.md`
+- `docs/reference/api-rpc-mapping.md`
 - `docs/reference/protocol/dictionary.md`

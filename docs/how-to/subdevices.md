@@ -15,7 +15,7 @@ $env:VYLINE_LAN_ACCESS = "true"
 bun run dev
 ```
 
-LAN の端末の登録（QR）は、Docker では使えません。Docker で動かしている場合は、[`tailscale serve` の手順](./selfhosting.md#docker-で動かす場合)を使ってください。
+LAN の端末の登録（QR）は、Docker では使えません。Docker で動かしている場合は、[`tailscale serve` の手順](selfhosting.md#docker-で動かす場合)を使ってください。
 
 ## 接続
 

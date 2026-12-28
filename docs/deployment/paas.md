@@ -18,7 +18,7 @@ Vyline のバックエンドはローカル利用を前提に設計されてい�
   この前提で公開 HTTP サービスを持ちません
 - Cloudflare Tunnel + Cloudflare Access を前段に置く
 - oauth2-proxy などの認証プロキシを前段に置き、JWT を Vyline でも確かめる
-  （[セルフホスティング 4a](../selfhosting.md#4a-ほかの認証プロキシで外部公開する場合oauth2-proxypomerium-など)）
+  （[セルフホスティング 4a](../how-to/selfhosting.md#4a-ほかの認証プロキシで外部公開する場合oauth2-proxypomerium-など)）
 
 イメージは変更可能なデータを2か所に持ちます。
 
@@ -78,5 +78,5 @@ Dockerfile をそのまま使えます。Fly.io と同じく、ビルドはロ�
 - LAN モード（LAN_ACCESS）は PaaS では有効化しないでください。公開の
   入り口は上記の認証付きエッジに限定し、バックエンド自体は
   プライベートな側に置くのが前提です。サブデバイス認証などの前提は
-  [サブデバイス](../subdevices.md) を参照してください。
+  [サブデバイス](../how-to/subdevices.md) を参照してください。
 - バックアップは `/app/data` ボリューム全体が対象です。

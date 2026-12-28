@@ -1,5 +1,5 @@
 // production build の chunk サイズ表 (raw / gzip) を出す。
-// docs/performance.md の「初期 chunk の gzip サイズを前回値と比較する」ための道具。
+// docs/explanation/performance.md の「初期 chunk の gzip サイズを前回値と比較する」ための道具。
 // Usage: bun run build && bun run perf:bundle [distDir]
 import { readdir, readFile } from "node:fs/promises";
 import { gzipSync } from "node:zlib";

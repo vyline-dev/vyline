@@ -3,7 +3,7 @@
  *
  * createJwtVerifier は Cloudflare Access (cfAccess.ts) と汎用の
  * VYLINE_JWT_* が共用する。resolveProxyJwtState は VYLINE_JWT_* を読む。
- * 設定の手順は docs/selfhosting.md を参照。
+ * 設定の手順は docs/how-to/selfhosting.md を参照。
  */
 import { createPublicKey, verify as cryptoVerify, type webcrypto } from "node:crypto";
 
