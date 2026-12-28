@@ -59,6 +59,7 @@
     "docs:readme:check": "bun scripts/generate-readmes.ts --check",
     "docs:lint": "bunx markdownlint-cli2@0.17.2 \"**/*.md\"",
     "docs:links": "lychee --config lychee.toml --offline --include-fragments \"**/*.md\"",
+    "docs:freshness": "bun scripts/check-docs-freshness.ts",
     "postinstall": "git config core.hooksPath .githooks"
   },
   "dependencies": {

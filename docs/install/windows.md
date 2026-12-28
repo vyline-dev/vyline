@@ -1,3 +1,8 @@
+---
+last_reviewed: 2026-12-28
+review_interval_days: 90
+---
+
 # Windowsで使い始める
 
 最終更新: 2026-12-22

@@ -70,7 +70,7 @@ const metadata = await Promise.all(
     summary,
     section: sectionFor(path, category),
     url: urlFor(path),
-    markdown: await readFile(join(root, path), "utf8"),
+    markdown: stripFrontMatter(await readFile(join(root, path), "utf8")),
   })),
 );
 type Doc = (typeof metadata)[number];
@@ -277,7 +277,17 @@ function highlight(text: string) {
 function codeBlock(text: string, language = "text") {
   return `<div class="code-block"><div class="code-toolbar"><span>${escapeHtml(language)}</span><button class="copy-code" aria-label="コードをコピー">コピー</button></div><pre><code class="language-${escapeHtml(language)}">${highlight(text)}</code></pre></div>`;
 }
+// YAML front-matter (--- ... ---) at the very start of a document is metadata
+// for tooling (e.g. last_reviewed). Bun.markdown would render it as visible
+// text, so remove it before rendering. Only the leading block is stripped;
+// --- horizontal rules later in the document are left alone.
+function stripFrontMatter(markdown: string) {
+  const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (!match) return markdown;
+  return markdown.slice(match[0].length);
+}
 function renderMarkdown(markdown: string, sourcePath: string) {
+  markdown = stripFrontMatter(markdown);
   const headings: { id: string; title: string }[] = [];
   const ids = new Map<string, number>();
   const decode = (text: string) =>

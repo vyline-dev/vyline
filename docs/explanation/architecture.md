@@ -1,3 +1,8 @@
+---
+last_reviewed: 2026-12-28
+review_interval_days: 180
+---
+
 # Architecture
 
 最終更新: 2026-11-03
