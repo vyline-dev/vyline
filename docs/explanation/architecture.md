@@ -142,7 +142,7 @@
 
 ### domain facade（新規機能の推奨経路）
 
-`wrapSession(client).profile` / `.chat` / `.contacts` / `.talk` — 詳細は [reference/protocol/dictionary.md](./reference/protocol/dictionary.md)
+`wrapSession(client).profile` / `.chat` / `.contacts` / `.talk` — 詳細は [reference/protocol/dictionary.md](../reference/protocol/dictionary.md)
 
 ### 互換レイヤの関係
 
@@ -152,13 +152,13 @@ VylineClient → patchDesktopTransport / patchDesktopLogin（DESKTOPWIN 時）
           → stack talk/obs/e2ee（vendored RPC 本体）
 ```
 
-Desktop 調査フロー: [tools/find-native-symbol.md](./tools/find-native-symbol.md) / `source/desktop/`（gitignore）
+Desktop 調査フロー: [tools/find-native-symbol.md](../tools/find-native-symbol.md) / `source/desktop/`（gitignore）
 
 ---
 
 ## 関連ドキュメント
 
-- [onboarding.md](./onboarding.md)
-- [CONTRIBUTING.md](./CONTRIBUTING.md)
-- [reference/protocol/dictionary.md](./reference/protocol/dictionary.md)
-- [development.md](./development.md)
+- [onboarding.md](../tutorials/onboarding.md)
+- [CONTRIBUTING.md](../CONTRIBUTING.md)
+- [reference/protocol/dictionary.md](../reference/protocol/dictionary.md)
+- [development.md](../how-to/development.md)

@@ -70,13 +70,13 @@ bun run focus -- sendMessage
 
 ## プロトコル機能を足すとき
 
-1. [reference/protocol/dictionary.md](./reference/protocol/dictionary.md) で RPC 名を確認
+1. [reference/protocol/dictionary.md](../reference/protocol/dictionary.md) で RPC 名を確認
 2. vyline-search の `bun run find` で Desktop 検証
 3. `protocol/src/domain/` に facade
 4. `src/backend/service/lineService.ts` + `api/line.ts`
 5. `dictionary/rpcMap.ts` + docs 更新
 
-詳細: [CONTRIBUTING.md](./CONTRIBUTING.md)
+詳細: [CONTRIBUTING.md](../CONTRIBUTING.md)
 
 ---
 
@@ -100,8 +100,8 @@ bun run focus -- sendMessage
 
 > 以前の `Vyline/backend/data/` か `Vyline/backend/storage/` にファイルがあるときは、`data/` と `storage/` の代わりに `Vyline/backend/` の下を使い続ける。
 > Docker Compose も同じ `data/` と `storage/` を使うので、ソースからの実行と同時に動かさない。分けるときは `VYLINE_DATA_DIR` と `VYLINE_STORAGE_DIR` を設定する。
-> セルフホストの詳細は [selfhosting.md](./selfhosting.md) を参照。
-> サブデバイスのQR接続は [サブデバイス接続ガイド](./subdevices.md) を参照。
+> セルフホストの詳細は [selfhosting.md](selfhosting.md) を参照。
+> サブデバイスのQR接続は [サブデバイス接続ガイド](subdevices.md) を参照。
 
 ストレージ表示の「Vyline 使用量」は、キャッシュや保存メディアだけでなく、
 `VYLINE_DATA_DIR` と `VYLINE_STORAGE_DIR` 配下の永続データも合算します。
@@ -155,4 +155,4 @@ bun run dev:backend
 
 ## 新規参入
 
-[onboarding.md](./onboarding.md) のチェックリストから始める。
+[onboarding.md](../tutorials/onboarding.md) のチェックリストから始める。

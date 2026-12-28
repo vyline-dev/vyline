@@ -16,7 +16,7 @@ docker compose pull
 docker compose up -d
 ```
 
-`http://localhost:3000` を開き、[ログインと初回設定](../start-here.md#ログインと初回設定)へ進みます。
+`http://localhost:3000` を開き、[ログインと初回設定](../tutorials/start-here.md#ログインと初回設定)へ進みます。
 Composeの公開ポートは **3000** です。ソース起動時のバックエンドの3001番とは異なります。
 上のコマンドは1.2.4のイメージを使います。最新版を使う場合は `VYLINE_IMAGE=ghcr.io/vyline-dev/vyline:latest` を指定してください。
 
@@ -29,7 +29,7 @@ Composeの公開ポートは **3000** です。ソース起動時のバックエ
 ## 別端末から接続する
 
 初期状態では `127.0.0.1:3000` にのみ公開します。
-LANやインターネットへ直接公開せず、[遠隔アクセスの手順](../selfhosting.md#3-遠隔アクセス--tailscale)に従ってください。
+LANやインターネットへ直接公開せず、[遠隔アクセスの手順](../how-to/selfhosting.md#3-遠隔アクセス--tailscale)に従ってください。
 ログイン情報や履歴を保管するサーバーの管理責任も確認します。
 
 ## 状態を確認する
@@ -43,4 +43,4 @@ docker compose logs --tail=100
 
 ## 次に読む
 
-[セルフホストの詳細](../selfhosting.md) · [アップデート](../how-to/update.md) · [macOS](./macos.md) · [Windows](./windows.md) · [Linux](./linux.md)
+[セルフホストの詳細](../how-to/selfhosting.md) · [アップデート](../how-to/update.md) · [macOS](./macos.md) · [Windows](./windows.md) · [Linux](./linux.md)

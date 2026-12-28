@@ -77,7 +77,7 @@ docker compose up -d
 
 GitHub ReleasesからCPUに合うZIPを取得します。Apple Silicon（M1以降）は `arm64`、Intel Macは `x64` です。`Vyline.app` を「アプリケーション」へ置き、起動します。アプリはそのMac内でサービスを起動し、ローカルブラウザを開きます。履歴やログイン情報は `~/Library/Application Support/Vyline/` に残ります。
 
-更新時はVylineを終了して新しい `Vyline.app` に置き換えてください。データフォルダを削除しないでください。macOS版はad-hoc署名されていますがDeveloper ID署名・公証はなく、初回だけGatekeeperの確認が表示される場合があります。詳細は[配布ガイド](../distribution.md)を参照してください。
+更新時はVylineを終了して新しい `Vyline.app` に置き換えてください。データフォルダを削除しないでください。macOS版はad-hoc署名されていますがDeveloper ID署名・公証はなく、初回だけGatekeeperの確認が表示される場合があります。詳細は[配布ガイド](distribution.md)を参照してください。
 
 ## 更新前のバックアップ（推奨)
 

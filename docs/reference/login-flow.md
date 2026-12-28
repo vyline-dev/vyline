@@ -154,11 +154,11 @@ V3 login で取得した refresh token と refresh 基準時刻は protocol stor
 refresh response に新しい refresh token が含まれる場合は古い値を置き換える。これにより refresh-token rotation に追従する。
 同時 refresh は 1 本へまとめ、同一セッションで refresh RPC を重複させない。
 
-詳細: [LINE token lifecycle in Vyline](../docs-internal/analysis/token-lifecycle.md)
+詳細: [LINE token lifecycle in Vyline](../../docs-internal/analysis/token-lifecycle.md)
 
 > **同時ログイン**: Vyline 既定は `IOSIPAD`（`VYLINE_DEVICE`）。  
 > `DESKTOPWIN` のままだと公式 LINE Desktop Windows と同じスロットを占有し、互いにキックする。  
-> 詳細: [docs-internal/analysis/dual-login-desktop.md](../docs-internal/analysis/dual-login-desktop.md)
+> 詳細: [docs-internal/analysis/dual-login-desktop.md](../../docs-internal/analysis/dual-login-desktop.md)
 
 ---
 
@@ -190,7 +190,7 @@ const refreshed = await loginWithStoredRefreshToken(init);
 - Desktop ヘッダー追従: `patchDesktopTransport` / `VylineUpdater`
 - ログイン RPC パッチ: `patchDesktopLogin`（DESKTOPWIN 時）
 - token refresh: `AuthService.tryRefreshToken()` / backend token watcher
-- 詳細: [packages/protocol/README.md](../packages/protocol/README.md)
+- 詳細: [packages/protocol/README.md](../../packages/protocol/README.md)
 
 ---
 

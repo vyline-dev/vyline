@@ -25,7 +25,7 @@
   <img alt="database SQLite" src="https://img.shields.io/badge/database-SQLite-003B57?style=flat-square" />
 </p>
 
-<p align="center"><a href="https://vyline-dev.github.io/vyline/#start">Installation tour</a> · <a href="docs/features.en.md">Explore features</a> · <a href="https://vyline-dev.github.io/vyline/#docs">Find documentation by task</a> · <a href="links/">Related repositories</a> (Japanese only)</p>
+<p align="center"><a href="https://vyline-dev.github.io/vyline/#start">Installation tour</a> · <a href="docs/reference/features.en.md">Explore features</a> · <a href="https://vyline-dev.github.io/vyline/#docs">Find documentation by task</a> · <a href="links/">Related repositories</a> (Japanese only)</p>
 
 > [!CAUTION]
 > Vyline is an unofficial client and is not affiliated with LINE Corporation or LY Corporation. Understand the risks to your account and data, as well as LINE's terms, before using it. See [Privacy and Data](docs/explanation/privacy-and-data.en.md).
@@ -46,7 +46,7 @@ Vyline is an open-source client for sending, receiving, and managing LINE chats.
 - **Data and support**: VylineBackup, Snapshots, history import, diagnostic logs, Agent I support
 - **Operations and extensions**: Multiple accounts, subdevices, public API, CLI, and Docker self-hosting
 
-See the [Feature Guide](docs/features.en.md) for descriptions and limitations and the [Capability Matrix](docs/feature-capabilities.md) (Japanese only) for verification evidence. Implemented code and live LINE verification are tracked separately.
+See the [Feature Guide](docs/reference/features.en.md) for descriptions and limitations and the [Capability Matrix](docs/reference/feature-capabilities.md) (Japanese only) for verification evidence. Implemented code and live LINE verification are tracked separately.
 
 ## Get started
 
@@ -61,7 +61,7 @@ See the [Feature Guide](docs/features.en.md) for descriptions and limitations an
 
 For a command-first setup, the **Bun + vyl CLI** works the same on Windows, macOS, and Linux. [Register and start vyl](docs/install/cli.md) (Japanese only)
 
-Continue with [Login and initial setup](docs/start-here.md#ログインと初回設定) (Japanese only). Read the [Update Guide](docs/how-to/update.md) (Japanese only) before updating.
+Continue with [Login and initial setup](docs/tutorials/start-here.md#ログインと初回設定) (Japanese only). Read the [Update Guide](docs/how-to/update.md) (Japanese only) before updating.
 Verify downloads against [SHA256SUMS.txt](https://github.com/vyline-dev/vyline/releases/download/v1.2.5/SHA256SUMS.txt).
 
 ## Before you use Vyline
@@ -72,12 +72,12 @@ Vyline is not an official LINE app. When using an external server, verify where 
 
 | Topic | Document |
 | --- | --- |
-| Features | [Feature Guide](docs/features.en.md) |
-| Setup and FAQ | [Getting Started](docs/start-here.md) (Japanese only) |
-| Windows, macOS, Linux, and Docker | [Distribution Guide](docs/distribution.md) (Japanese only) |
+| Features | [Feature Guide](docs/reference/features.en.md) |
+| Setup and FAQ | [Getting Started](docs/tutorials/start-here.md) (Japanese only) |
+| Windows, macOS, Linux, and Docker | [Distribution Guide](docs/how-to/distribution.md) (Japanese only) |
 | Register and launch with Bun and vyl | [CLI installation guide](docs/install/cli.md) (Japanese only) |
 | API | [OpenAPI and Public API](docs/reference/api/openapi.md) (Japanese only) |
-| Contributions and maintainers | [Contribution Guide](docs/CONTRIBUTING.md) (Japanese only) · [Maintainers](docs/maintainers.en.md) |
+| Contributions and maintainers | [Contribution Guide](docs/CONTRIBUTING.md) (Japanese only) · [Maintainers](docs/explanation/maintainers.en.md) |
 | Historical behavior such as v0.5.0 | [Release History](docs/changes/releases.en.md) |
 | All documentation | [Documentation Index](docs/README.md) (Japanese only) |
 

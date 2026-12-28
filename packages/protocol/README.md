@@ -73,7 +73,7 @@ Backend (アプリ本体) は、`src/backend/vyline/profileBridge.ts` 経由で 
 1. `getRSAKeyInfo` → **必ず** `/api/v3/TalkService.do` (v4 は x-lc:400)
 2. `loginV2` / `confirmE2EELogin` → `/api/v3p/rs` (Desktop は v3p。v4p は Android 系)
 3. `/LF1` で keychain 取得 → `decodeE2EEKeyV1` パッチが keychain 内の**全鍵**を保存
-4. 詳細フローは [docs/login-flow.md](https://github.com/vyline-dev/vyline/blob/main/docs/login-flow.md)
+4. 詳細フローは [docs/reference/login-flow.md](https://github.com/vyline-dev/vyline/blob/main/docs/reference/login-flow.md)
 
 ### Token
 

@@ -57,7 +57,7 @@ for (const name of [
 const urlFor = (path: string) =>
   path === "links/README.md" ? `${base}links/` : `${base}guide/${path.replace(/\.md$/, ".html")}`;
 const sectionFor = (path: string, category: string) =>
-  path === "docs/start-here.md" || path.includes("/install/")
+  path === "docs/tutorials/start-here.md" || path.includes("/install/")
     ? "install"
     : category === "開発"
       ? "wiki"
@@ -154,7 +154,7 @@ const home = (await readFile(join(source, "index.html"), "utf8"))
   .replace(
     "{{GUIDES}}",
     entries([
-      "docs/features.md",
+      "docs/reference/features.md",
       "docs/reference/vyline-backup-restore.md",
       "docs/how-to/themes.md",
       "docs/explanation/error-handling.md",
@@ -163,7 +163,7 @@ const home = (await readFile(join(source, "index.html"), "utf8"))
   .replace(
     "{{WIKI}}",
     entries([
-      "docs/architecture.md",
+      "docs/explanation/architecture.md",
       "docs/developers/index.md",
       "docs/reference/api/openapi.md",
       "links/README.md",
@@ -176,7 +176,7 @@ await page(
   }),
 );
 
-const installSteps = `<section class="first-login" id="first-login"><h2>インストールのあとは</h2><ol class="steps"><li><span>1</span><div><h3>Vyline を起動する</h3><p>ローカルアプリ、またはブラウザでVylineの画面を開きます。</p></div></li><li><span>2</span><div><h3>スマホの LINE でログインを承認</h3><p>QRコードを読み取り、スマホで承認します。確認番号が出たら画面の案内に従ってください。</p></div></li><li><span>3</span><div><h3>最初の設定を選ぶ</h3><p>Vyline Setupで使い方を選択。テーマや通知は、あとから設定で変更できます。</p></div></li></ol><a class="text-link" href="${urlFor("docs/start-here.md")}">ログインと初回設定を読む</a></section>`;
+const installSteps = `<section class="first-login" id="first-login"><h2>インストールのあとは</h2><ol class="steps"><li><span>1</span><div><h3>Vyline を起動する</h3><p>ローカルアプリ、またはブラウザでVylineの画面を開きます。</p></div></li><li><span>2</span><div><h3>スマホの LINE でログインを承認</h3><p>QRコードを読み取り、スマホで承認します。確認番号が出たら画面の案内に従ってください。</p></div></li><li><span>3</span><div><h3>最初の設定を選ぶ</h3><p>Vyline Setupで使い方を選択。テーマや通知は、あとから設定で変更できます。</p></div></li></ol><a class="text-link" href="${urlFor("docs/tutorials/start-here.md")}">ログインと初回設定を読む</a></section>`;
 const panels = Object.entries(platforms)
   .map(
     ([key, item]) =>
@@ -216,7 +216,7 @@ for (const section of ["docs", "wiki"]) {
           .join("")}</div></section>`,
     )
     .join("");
-  const map = `<section class="system-map" aria-labelledby="system-map-heading"><div class="section-heading"><h2 id="system-map-heading">コードの全体像</h2><a href="${urlFor("docs/architecture.md")}">構成を詳しく読む</a></div><div class="system-flow"><a href="${urlFor("docs/architecture.md")}#全体構成"><span>画面と操作</span><strong>React</strong><code>src/desktop</code></a><span class="system-connector">HTTP<br>↔</span><a href="${urlFor("docs/architecture.md")}#レイヤー責務"><span>API とデータ管理</span><strong>Hono + Bun</strong><code>src/backend</code></a><span class="system-connector">RPC<br>↔</span><a href="${urlFor("docs/architecture.md")}#protocol-直接-import"><span>LINE との通信</span><strong>@vyline-dev/protocol</strong><code>packages/protocol</code></a></div><p>画面からAPI、プロトコルへ。各レイヤーの役割と接点を辿れます。</p></section>`;
+  const map = `<section class="system-map" aria-labelledby="system-map-heading"><div class="section-heading"><h2 id="system-map-heading">コードの全体像</h2><a href="${urlFor("docs/explanation/architecture.md")}">構成を詳しく読む</a></div><div class="system-flow"><a href="${urlFor("docs/explanation/architecture.md")}#全体構成"><span>画面と操作</span><strong>React</strong><code>src/desktop</code></a><span class="system-connector">HTTP<br>↔</span><a href="${urlFor("docs/explanation/architecture.md")}#レイヤー責務"><span>API とデータ管理</span><strong>Hono + Bun</strong><code>src/backend</code></a><span class="system-connector">RPC<br>↔</span><a href="${urlFor("docs/explanation/architecture.md")}#protocol-直接-import"><span>LINE との通信</span><strong>@vyline-dev/protocol</strong><code>packages/protocol</code></a></div><p>画面からAPI、プロトコルへ。各レイヤーの役割と接点を辿れます。</p></section>`;
   await page(
     `${section}/index.html`,
     shell(
@@ -336,8 +336,8 @@ for (const item of metadata) {
   );
 }
 const status = renderMarkdown(
-  await readFile(join(root, "docs/feature-capabilities.md"), "utf8"),
-  "docs/feature-capabilities.md",
+  await readFile(join(root, "docs/reference/feature-capabilities.md"), "utf8"),
+  "docs/reference/feature-capabilities.md",
 );
 await page(
   "status/index.html",

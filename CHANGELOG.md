@@ -47,7 +47,7 @@
   - プラグインが起動しなくなったときは、入れ直してください（日本語などの名前のファイルを含むものなど）
 - アンケートの締め切りと削除の API（`/api/line/:accountId/poll/:questionId/close/:chatMid`・`remove/:chatMid`）を GET から POST に変更。スクリプトから直接呼んでいる場合は、POST に変えてください
 - ほかのサイトのページからの、POST などの書き込みを拒否。`127.0.0.1` で待ち受けるとき（Docker と LAN モード以外）は、知らないホスト名への要求も拒否
-  - Docker を使わず、`tailscale serve` やリバースプロキシを通して開いている人は、開く URL を `VYLINE_CORS_ORIGIN` に設定してください（[説明](docs/selfhosting.md#2-環境変数)）。Docker でも、`http://` のプロキシが Host を書き換える場合は同じです
+  - Docker を使わず、`tailscale serve` やリバースプロキシを通して開いている人は、開く URL を `VYLINE_CORS_ORIGIN` に設定してください（[説明](docs/how-to/selfhosting.md#2-環境変数)）。Docker でも、`http://` のプロキシが Host を書き換える場合は同じです
 
 - API の説明 (`/openapi.yaml`・`/openapi.json`・`/docs`) を、サーバーのコードから作る形に変更。これまで載っていなかった API も載ります。URL は同じです
   - `openapi.yaml` のファイルと `VYLINE_OPENAPI_PATH` は無くなりました
@@ -57,7 +57,7 @@
 ### 削除
 
 - Docker イメージに同梱していた Tailscale の sidecar と、`/api/tailscale`・`VYLINE_TAILSCALE_*` を削除（#625）
-  - 使っていた人は、Docker を動かす PC の `tailscale serve` に切り替えてください（[手順](docs/selfhosting.md#docker-で動かす場合)。PaaS の場合は[こちら](docs/deployment/paas.md)）。切り替えた後は、Tailscale の管理画面に残る古い端末（既定の名前は `vyline`）と、`data/tailscale` フォルダを消せます。
+  - 使っていた人は、Docker を動かす PC の `tailscale serve` に切り替えてください（[手順](docs/how-to/selfhosting.md#docker-で動かす場合)。PaaS の場合は[こちら](docs/deployment/paas.md)）。切り替えた後は、Tailscale の管理画面に残る古い端末（既定の名前は `vyline`）と、`data/tailscale` フォルダを消せます。
 
 ### 修正
 
@@ -203,7 +203,7 @@ v0.8.0-beta以降に統合された184件のマージPRと348コミットを見�
 - **プロフィール・グループ** — 連絡先操作、グループ作成・設定、ブロックリスト管理を改善
 - **品質・運用** — Beta機能の整理と本番機能への統合、シニアバグの駆除、CLI/MCP・配布経路を整備
 
-このリリースを今後のバグ修正・機能追加の起点とする。SQLiteは既存履歴を維持しながら差分更新・ページ単位の読み出しを進める構成で、詳細は [アーキテクチャ資料](docs/architecture.md)、[機能検証表](docs/feature-capabilities.md)、各機能の解析資料を参照。
+このリリースを今後のバグ修正・機能追加の起点とする。SQLiteは既存履歴を維持しながら差分更新・ページ単位の読み出しを進める構成で、詳細は [アーキテクチャ資料](docs/explanation/architecture.md)、[機能検証表](docs/reference/feature-capabilities.md)、各機能の解析資料を参照。
 
 ### 次の調査テーマ
 
@@ -289,9 +289,9 @@ v0.8.0-beta以降に統合された184件のマージPRと348コミットを見�
 
 ### 新機能
 
-- **VylineBackup** — トーク履歴・メディアのスナップショットをサーバーに保存（`data/backups/`）。設定 > VylineBackup から作成・復元・削除。復元は「すべて / チャット選択」「メディア含む / テキストのみ」を選択可能（バックアップは [selfhosting.md](docs/selfhosting.md) の `data/` ボリュームに永続化）
+- **VylineBackup** — トーク履歴・メディアのスナップショットをサーバーに保存（`data/backups/`）。設定 > VylineBackup から作成・復元・削除。復元は「すべて / チャット選択」「メディア含む / テキストのみ」を選択可能（バックアップは [selfhosting.md](docs/how-to/selfhosting.md) の `data/` ボリュームに永続化）
 - **チャット詳細ログ** — チャット内容・アナウンス（CHATEVENT）をタイミング付き JSONL で記録（`data/logs/message-log-<account>.jsonl`）。画像・動画・音声・ファイル・スタンプのメディア情報も記録。設定 > 詳細・復元 > デバッグログで閲覧
-- **セルフホスト対応（Docker）** — バックエンドが本番フロントビルドを同一オリジンで配信。`docker compose up -d --build` のワンコマンドで自宅サーバーに Vyline を構築可能（[docs/selfhosting.md](docs/selfhosting.md)）
+- **セルフホスト対応（Docker）** — バックエンドが本番フロントビルドを同一オリジンで配信。`docker compose up -d --build` のワンコマンドで自宅サーバーに Vyline を構築可能（[docs/how-to/selfhosting.md](docs/how-to/selfhosting.md)）
 - **メディアのサーバー側キャッシュ** — 画像・動画を `data/media-cache/` に永続化。端末を変えても過去の画像が残る
 - **環境変数の拡充** — `VYLINE_HOST` / `VYLINE_CORS_ORIGIN` / `VYLINE_STATIC_DIR` / `VYLINE_MEDIA_CACHE_DIR` / `VYLINE_CDN_CACHE_DIR`。Docker ボリュームで全データを永続化
 - **アンケート / あみだくじ / イベント作成の自動化** — 作成後に Flex メッセージを自動送信（投票・結果共有・スケジュール共有ボタン付き）

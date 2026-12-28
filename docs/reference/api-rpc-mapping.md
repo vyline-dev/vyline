@@ -76,7 +76,7 @@ protocol stack HEAD baseline には SquareService `/SQ1` と `getJoinedSquares`,
 | カタログ検索 | `searchSquares` 0回 | 現実装は同RPCだが、HARで裏付けられた動作ではない |
 | イベント/履歴 | `fetchMyEvents` 312回、`fetchSquareChatEvents` 482回 | 履歴BFFは後者を使用し、初期一覧の完全同期は別途確認が必要 |
 | ルーム/スレッド送信 | `sendMessage` 52回、`sendSquareThreadMessage` 7回 | テキスト送信経路あり、HAR要求形とProtocol型を照合 |
-| その他 | HAR全44メソッドの集計は [OpenChat / Square Beta](./openchat-square.md) | 未接続の操作をProtocolに存在するだけで利用可能とみなさない |
+| その他 | HAR全44メソッドの集計は [OpenChat / Square Beta](openchat-square.md) | 未接続の操作をProtocolに存在するだけで利用可能とみなさない |
 
 `/sf/main/search` など公開サイトの取得はHAR上 `text/x-component` のNext.js RSC応答であり、安定したJSON APIと扱わない。HAR解析では要求値をレポートへ転記せず、HTTP 200だけでThrift操作成功と判定しない。
 

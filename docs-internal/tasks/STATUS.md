@@ -187,8 +187,8 @@ desktop (React + Vite) ──HTTP──► backend (Hono on Bun)
 | リンク                                              | 用途                     |
 | --------------------------------------------------- | ------------------------ |
 | [docs/README.md](../../docs/README.md)                      | 索引                     |
-| [onboarding.md](../../docs/onboarding.md)                   | 新規参入                 |
+| [onboarding.md](../../docs/tutorials/onboarding.md)                   | 新規参入                 |
 | [CONTRIBUTING.md](../../docs/CONTRIBUTING.md)               | 機能追加フロー           |
 | [reference/protocol/dictionary.md](../../docs/reference/protocol/dictionary.md) | RPC 辞書                 |
-| [architecture.md](../../docs/architecture.md)               | 層構造・lineService 接点 |
+| [architecture.md](../../docs/explanation/architecture.md)               | 層構造・lineService 接点 |
 | [tools/](../../docs/tools/)                                 | Vyline-Search 検索ツール |

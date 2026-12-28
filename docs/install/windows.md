@@ -11,7 +11,7 @@ Bunの事前インストールは不要です。コマンドで使いたい場�
 1. [VylineSetup-1.2.4.exe](https://github.com/vyline-dev/vyline/releases/download/v1.2.4/VylineSetup-1.2.4.exe)をダウンロードします。
 2. ファイルを開き、インストーラーの案内に従います。
 3. スタートメニューからVylineを起動します。
-4. ブラウザが開いたら、[ログインと初回設定](../start-here.md#ログインと初回設定)へ進みます。
+4. ブラウザが開いたら、[ログインと初回設定](../tutorials/start-here.md#ログインと初回設定)へ進みます。
 
 配布元は[Project VylineのRelease](https://github.com/vyline-dev/vyline/releases/tag/v1.2.4)です。
 SHA-256は[SHA256SUMS.txt](https://github.com/vyline-dev/vyline/releases/download/v1.2.4/SHA256SUMS.txt)と照合できます。
@@ -36,8 +36,8 @@ Get-FileHash .\VylineSetup-1.2.4.exe -Algorithm SHA256
 
 ブラウザが自動で開かない場合は、Vylineを起動したまま `http://127.0.0.1:18765` を開きます。
 起動自体に失敗した場合は `%APPDATA%\Vyline\data\logs\` のログを確認します。
-共有する前に[診断と秘密情報の扱い](../setup-account-handoff-debug.md)を確認してください。
+共有する前に[診断と秘密情報の扱い](../reference/setup-account-handoff-debug.md)を確認してください。
 
 ## 次に読む
 
-[使い始める](../start-here.md) · [更新する](../how-to/update.md) · [Linux](./linux.md) · [macOS](./macos.md) · [Docker](./docker.md)
+[使い始める](../tutorials/start-here.md) · [更新する](../how-to/update.md) · [Linux](./linux.md) · [macOS](./macos.md) · [Docker](./docker.md)

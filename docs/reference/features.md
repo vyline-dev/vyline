@@ -3,7 +3,7 @@
 最終更新: 2026-11-03
 
 安定版 **1.2.4** を使う人向けに、各ガイドの機能案内をこのページへまとめています。
-導入手順は[使い始める](./start-here.md)、実装と実LINE環境での検証状態は[機能検証表](./feature-capabilities.md)を参照してください。
+導入手順は[使い始める](../tutorials/start-here.md)、実装と実LINE環境での検証状態は[機能検証表](feature-capabilities.md)を参照してください。
 この一覧の掲載は、すべての機能のライブ検証を保証するものではありません。
 
 ## アカウントと端末
@@ -21,7 +21,7 @@
 - チャット内検索、正規表現検索、Ctrl+F、URL認識・コピー・プレビュー。
 - 名前付きメンション、グループへの招待、グループ作成と設定。ノートやアルバムなど利用できる追加機能もあります。
 - 通話機能は実験的です。LINE側の提供条件や端末による制限があります。
-- OpenChat / Square は個別同意が必要な Beta です。有効化前はSquare通信を行いません。現在の対応範囲と未対応のスレッド・ノート・役職等は[OpenChat / Square Beta](./openchat-square.md)を確認してください。
+- OpenChat / Square は個別同意が必要な Beta です。有効化前はSquare通信を行いません。現在の対応範囲と未対応のスレッド・ノート・役職等は[OpenChat / Square Beta](openchat-square.md)を確認してください。
 
 ## メディアと表示
 
@@ -49,17 +49,17 @@
 
 | やりたいこと | 使う機能 | 詳しい手順 |
 | --- | --- | --- |
-| 履歴と保存済みメディアを退避、復元する | VylineBackup／チャット選択とテキストのみの復元に対応 | [バックアップと復元](reference/vyline-backup-restore.md) |
-| 設定を別環境へ引き継ぐ | 設定引継ぎZIP／認証情報とE2EE鍵は含めない | [設定引継ぎ](./setup-account-handoff-debug.md) |
-| iPhoneのローカル履歴を取り込む | 暗号化iOSバックアップからの取り込み／対応範囲に制限あり | [iOSバックアップ取り込み](how-to/ios-backup-restore.md) |
-| アプリを更新する | 更新案内と配布物のダウンロード | [アップデート](./how-to/update.md) |
+| 履歴と保存済みメディアを退避、復元する | VylineBackup／チャット選択とテキストのみの復元に対応 | [バックアップと復元](vyline-backup-restore.md) |
+| 設定を別環境へ引き継ぐ | 設定引継ぎZIP／認証情報とE2EE鍵は含めない | [設定引継ぎ](setup-account-handoff-debug.md) |
+| iPhoneのローカル履歴を取り込む | 暗号化iOSバックアップからの取り込み／対応範囲に制限あり | [iOSバックアップ取り込み](../how-to/ios-backup-restore.md) |
+| アプリを更新する | 更新案内と配布物のダウンロード | [アップデート](../how-to/update.md) |
 
 ## 自分の環境へ広げる
 
-外観は[VyTheme](./how-to/themes.md)、別端末からの利用は[サブデバイス接続](./subdevices.md)を参照してください。
-外部プログラムとの連携は[公開API](./reference/api/openapi.md)、サーバー運用は[Docker導入](./install/docker.md)と[セルフホスト](./selfhosting.md)にまとめています。
-プラグインは設定画面（プラグイン）または管理 API（`GET /api/plugins` など）からインストール・有効化できます。1.0.2 で除去されたのは旧プラグイン基盤（vyline-plugin サブモジュール）で、現行の管理 API と設定 UI ではありません。詳しくは[プラグインシステム](./developers/plugin-system.md)を参照してください。現行配布版にプラグインストアはありません。
+外観は[VyTheme](../how-to/themes.md)、別端末からの利用は[サブデバイス接続](../how-to/subdevices.md)を参照してください。
+外部プログラムとの連携は[公開API](api/openapi.md)、サーバー運用は[Docker導入](../install/docker.md)と[セルフホスト](../how-to/selfhosting.md)にまとめています。
+プラグインは設定画面（プラグイン）または管理 API（`GET /api/plugins` など）からインストール・有効化できます。1.0.2 で除去されたのは旧プラグイン基盤（vyline-plugin サブモジュール）で、現行の管理 API と設定 UI ではありません。詳しくは[プラグインシステム](../developers/plugin-system.md)を参照してください。現行配布版にプラグインストアはありません。
 
 ## 検証状況
 
-LINEサーバーとの通信を必要とする機能は、コード上の実装があってもライブ環境で未確認の場合があります。実LINEで確認したか、未対応や制約があるかは[機能検証表](./feature-capabilities.md)で個別に確認してください。
+LINEサーバーとの通信を必要とする機能は、コード上の実装があってもライブ環境で未確認の場合があります。実LINEで確認したか、未対応や制約があるかは[機能検証表](feature-capabilities.md)で個別に確認してください。

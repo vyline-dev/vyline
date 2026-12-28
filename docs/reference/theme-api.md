@@ -4,11 +4,11 @@
 
 ## 概要
 
-Vyline のテーマは `@vyline-dev/themes` が定義する `VyTheme` オブジェクトです。CSS custom properties を直接編集する旧仕様ではありません。ユーザー向けの設定手順は[テーマガイド](how-to/themes.md)を参照してください。
+Vyline のテーマは `@vyline-dev/themes` が定義する `VyTheme` オブジェクトです。CSS custom properties を直接編集する旧仕様ではありません。ユーザー向けの設定手順は[テーマガイド](../how-to/themes.md)を参照してください。
 
 ## 型
 
-正本は [`packages/themes/src/index.ts`](../packages/themes/src/index.ts) です。
+正本は [`packages/themes/src/index.ts`](../../packages/themes/src/index.ts) です。
 
 ```ts
 export type VyTheme = {
@@ -34,7 +34,7 @@ export type VyTheme = {
 };
 ```
 
-`THEME_PRESETS` がアプリ同梱プリセットです。新規プリセットは `packages/themes/src/index.ts` の定義とテストを更新し、利用側のトークン適用を確認してください。テーマの拡張・適用方法は [`packages/themes/README.md`](../packages/themes/README.md) を参照してください。
+`THEME_PRESETS` がアプリ同梱プリセットです。新規プリセットは `packages/themes/src/index.ts` の定義とテストを更新し、利用側のトークン適用を確認してください。テーマの拡張・適用方法は [`packages/themes/README.md`](../../packages/themes/README.md) を参照してください。
 
 ## 変更時の注意
 

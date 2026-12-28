@@ -10,7 +10,7 @@ Vyline is not provided or approved by LINE Corporation or LY Corporation. LINE-s
 
 Login information, sessions, encryption keys, chat history, settings, and caches are stored in the local environment or on a server configured by the user. Before using an external server, review its operator, access controls, backups, encryption, and data location.
 
-Some Windows configurations protect session data with DPAPI. If device authorization expires or is revoked, you may need to log in again even when local session data remains. See the [login flow](../login-flow.md).
+Some Windows configurations protect session data with DPAPI. If device authorization expires or is revoked, you may need to log in again even when local session data remains. See the [login flow](../reference/login-flow.md).
 
 ## AI and external services
 

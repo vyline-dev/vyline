@@ -23,8 +23,8 @@
 
 1. `AGENTS.md`（このファイル）
 2. `docs/README.md`
-3. `docs/onboarding.md`
-4. `docs/architecture.md`
+3. `docs/tutorials/onboarding.md`
+4. `docs/explanation/architecture.md`
 5. 対象機能に一番近い docs
 6. 実コード
 
@@ -98,7 +98,7 @@ linejs 自体は [CHRLINE](https://github.com/DeachSword/CHRLINE)（Python）の
 変更履歴は [CHANGELOG.md](CHANGELOG.md) を正本とし、ここには書かない。
 
 解析メモ索引: **[docs-internal/analysis/README.md](docs-internal/analysis/README.md)**  
-新規参入: **[docs/onboarding.md](docs/onboarding.md)** / 索引: **[docs/README.md](docs/README.md)**
+新規参入: **[docs/tutorials/onboarding.md](docs/tutorials/onboarding.md)** / 索引: **[docs/README.md](docs/README.md)**
 
 ---
 
@@ -137,7 +137,7 @@ linejs 自体は [CHRLINE](https://github.com/DeachSword/CHRLINE)（Python）の
 - 表示言語はアカウントごとにサーバーへ保存し（ログイン前の画面用の写しは IndexedDB）、`system`、日本語、英語、繁体字中国語（台湾）、簡体字中国語、インドネシア語、韓国語、スペイン語、フランス語、ドイツ語、ブラジルポルトガル語、ベトナム語、タイ語を扱う。
 - 未翻訳キーは日本語原文へフォールバックする。LINEメッセージ本文、プロフィール名、ユーザー入力、API / protocol 値は翻訳しない。
 - 文言の長さは言語で変わる。固定幅で切らず折り返しを許容し、言語変更時にチャット選択・入力中の下書き・スクロール位置を壊さない。
-- 仕様とカタログ手順: `docs/i18n.md` / `docs/i18n.en.md`。
+- 仕様とカタログ手順: `docs/how-to/i18n.md` / `docs/how-to/i18n.en.md`。
 
 ## 技術スタック
 
@@ -197,7 +197,7 @@ linejs 自体は [CHRLINE](https://github.com/DeachSword/CHRLINE)（Python）の
 - OpenChat の ID は `squareMid` / `squareChatMid` 等のフィールドとして不透明に扱い、LINE MID として Talk API へ渡さない。
 - LINE の Messaging API 公称 rate limit を非公開 Square `/SQ1` の制限値として記載しない。Square の送信 pacing は独立してサーバー側で適用する。
 - OpenChat の地域は公式ヘルプ上、日本・台湾・タイ。地域ごとの Vyline 対応を個別検証し、LIFF / E2EE / 役職 / threads / notes は型や HAR の存在のみで実装済みと判断しない。
-- 実装範囲と検証状態は [docs/openchat-square.md](docs/openchat-square.md) を参照。
+- 実装範囲と検証状態は [docs/reference/openchat-square.md](docs/reference/openchat-square.md) を参照。
 
 ### 主要ファイル一覧
 
@@ -306,7 +306,7 @@ bun run version:check                     # package / notes / changelog / README
 2. `CHANGELOG.md` に同バージョンのエントリを追加（Unreleased を統合）
 3. README 冒頭 NOTE の「現在のバージョン」と「状態」行を目視確認
 4. `bun run version:check` を通し、バージョン変更を含むコミットを作成してから、そのコミットを指す `v<version>` タグを作る
-5. リリース時は `docs/distribution.md` のリリースチェックリストに従う
+5. リリース時は `docs/how-to/distribution.md` のリリースチェックリストに従う
 
 ---
 
@@ -339,7 +339,7 @@ bun run version:check                     # package / notes / changelog / README
 - 削除前に差分・未追跡ファイル・コミットのpush/merge状況を確認し、必要な変更がすべて保存済みであることを確認する
 - 削除対象は自分が今回作成したフォルダだけに限定し、既存・他タスク・ユーザー管理のworktreeやフォルダには触れない
 - PR作業ではPRのmerge後に `git worktree remove` と `git worktree prune` を行い、隔離用branchも不要なら削除する
-- 詳細手順: `docs/development-worktrees.md`
+- 詳細手順: `docs/how-to/development-worktrees.md`
 
 - `main` は Branch Protection Rules により保護されており、直接 push はブロックされる（`Cannot update this protected ref.`）
 - フローは次のとおり:
@@ -379,10 +379,10 @@ bun run version:check                     # package / notes / changelog / README
 | ドキュメント                                                                             | 内容                                     |
 | ---------------------------------------------------------------------------------------- | ---------------------------------------- |
 | [docs/README.md](docs/README.md)                                                         | 全体索引                                 |
-| [docs/onboarding.md](docs/onboarding.md)                                                 | 初日チェックリスト                       |
-| [docs/architecture.md](docs/architecture.md)                                             | 層構造・データフロー                     |
+| [docs/tutorials/onboarding.md](docs/tutorials/onboarding.md)                                                 | 初日チェックリスト                       |
+| [docs/explanation/architecture.md](docs/explanation/architecture.md)                                             | 層構造・データフロー                     |
 | [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)                                             | 機能追加フロー (辞書→Desktop→domain→BFF) |
-| [docs/development.md](docs/development.md)                                               | 開発コマンド・環境変数                   |
+| [docs/how-to/development.md](docs/how-to/development.md)                                               | 開発コマンド・環境変数                   |
 | [docs/reference/protocol/dictionary.md](docs/reference/protocol/dictionary.md)                               | RPC 辞書・Desktop 検証表                 |
 | [docs/tools/find-native-symbol.md](docs/tools/find-native-symbol.md)                     | Desktop 内シンボル検索                   |
 | [packages/protocol/src/dictionary/rpcMap.ts](packages/protocol/src/dictionary/rpcMap.ts) | RPC_DICTIONARY (検索ツール)              |

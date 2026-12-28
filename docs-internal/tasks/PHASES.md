@@ -113,7 +113,7 @@ LINE Desktop の identity / バージョン /（可能な範囲で）E2EE 鍵を
 ### 関連
 
 - [desktop-reverse-methods.md](../analysis/desktop-reverse-methods.md)
-- [login-flow.md](../../docs/login-flow.md)
+- [login-flow.md](../../docs/reference/login-flow.md)
 
 ---
 
