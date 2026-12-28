@@ -209,10 +209,9 @@ function ChatAreaBase() {
   // 取得は 1 回きりだと、回線の一時的な失敗でリッチメニューが出ないままになる
   //（トンネル経由では起こりうる）ため、失敗時は 1 秒おいて最大 2 回まで再試行する。
   useEffect(() => {
-    if (!accountId || !activeChatId || !chat?.isOfficial) {
-      setChatBar(null);
-      return;
-    }
+    // 前のトークのメニューが残ると、押したときに今のトークへ送られるため、先に消す。
+    setChatBar(null);
+    if (!accountId || !activeChatId || !chat?.isOfficial) return;
     let cancelled = false;
     const load = async () => {
       for (let attempt = 0; attempt < 3; attempt++) {
@@ -231,7 +230,6 @@ function ChatAreaBase() {
           await new Promise((resolve) => setTimeout(resolve, 1000));
         }
       }
-      if (!cancelled) setChatBar(null);
     };
     void load();
     return () => {
