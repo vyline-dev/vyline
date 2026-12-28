@@ -1,3 +1,8 @@
+---
+last_reviewed: 2026-12-28
+review_interval_days: 180
+---
+
 # Vyline Threat Model
 
 最終更新: 2026-12-23
