@@ -49,7 +49,7 @@ Vyline の文書は「現在仕様」「調査記録」「作業計画」を混�
 ## 更新時のルール
 
 1. まず該当領域の正本を確認する。
-2. 実装状態を説明する場合は `feature-capabilities.md` の Evidence と整合させる。
+2. 実装状態を説明する場合は `docs/reference/feature-capabilities.md` の Evidence と整合させる。
 3. README は日英 source を同時に編集して `bun run docs:readme` で生成する。
 4. 歴史的な analysis を現在仕様へ昇格させる場合は、実コードまたは実行結果で再確認する。
 5. 文書を移動・削除するより、既存リンクを保ったまま索引と正本を明確にすることを優先する。

@@ -165,5 +165,5 @@ Dump 探索パス（`ensureE2EE.ts`）:
 ## 参照
 
 - [desktop-reverse-methods.md](./desktop-reverse-methods.md)
-- [../login-flow.md](../../docs/reference/login-flow.md)
+- [login-flow.md](../../docs/reference/login-flow.md)
 - [../tasks/PHASES.md](../tasks/PHASES.md) Phase 1

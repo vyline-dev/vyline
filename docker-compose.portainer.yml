@@ -11,7 +11,7 @@ services:
     environment:
       VYLINE_HOST: 0.0.0.0
       VYLINE_LAN_ACCESS: ${VYLINE_LAN_ACCESS:-false}
-      # 認証プロキシの JWT の検証 (docs/selfhosting.md の 4a)
+      # 認証プロキシの JWT の検証 (docs/how-to/selfhosting.md の 4a)
       VYLINE_JWT_ISSUER: ${VYLINE_JWT_ISSUER:-}
       VYLINE_JWT_AUD: ${VYLINE_JWT_AUD:-}
       VYLINE_JWT_HEADER: ${VYLINE_JWT_HEADER:-}

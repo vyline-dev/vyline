@@ -18,14 +18,14 @@
 
 | 目的 | 最初に読むもの |
 | --- | --- |
-| UI / state / sync | `architecture.md` → `src/desktop/src/lib/store.ts` → 対象 component/hook |
-| Backend / BFF | `architecture.md` → `CONTRIBUTING.md` → `src/backend/service/lineService.ts` → `src/backend/api/line.ts` |
+| UI / state / sync | `explanation/architecture.md` → `src/desktop/src/lib/store.ts` → 対象 component/hook |
+| Backend / BFF | `explanation/architecture.md` → `CONTRIBUTING.md` → `src/backend/service/lineService.ts` → `src/backend/api/line.ts` |
 | API | `reference/api/openapi.md` → BFF route → service |
-| LINE RPC | `reference/protocol/dictionary.md` → `api-rpc-mapping.md` → `packages/protocol/src/dictionary/rpcMap.ts` |
+| LINE RPC | `reference/protocol/dictionary.md` → `reference/api-rpc-mapping.md` → `packages/protocol/src/dictionary/rpcMap.ts` |
 | Security | `explanation/security/threat-model.md` → 最新 findings → 対象コード / regression test |
-| Performance | `performance.md` → 実測対象コード / benchmark |
+| Performance | `explanation/performance.md` → 実測対象コード / benchmark |
 | Docs / README | `DOCS_FORMAT.md` → `DOCS_OWNERSHIP.md`; README は `.src.md` だけ編集 |
-| 機能の完成度 | `feature-capabilities.md`／live E2E 未実証を `verified` と呼ばない |
+| 機能の完成度 | `reference/feature-capabilities.md`／live E2E 未実証を `verified` と呼ばない |
 
 ## 2. Sensitive areas
 

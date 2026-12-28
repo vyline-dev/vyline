@@ -9,14 +9,14 @@
 
 ## Step 0: セットアップ（15分）
 
-1. [../onboarding.md](../tutorials/onboarding.md) — 環境構築チェックリスト
+1. [../tutorials/onboarding.md](../tutorials/onboarding.md) — 環境構築チェックリスト
 2. `bun install && bun run dev` で backend :3001 / frontend :5173
 
 ## Step 1: アーキテクチャを知る（30分）
 
 読む順序:
 
-1. [../architecture.md](../explanation/architecture.md) — 層構造とデータフロー
+1. [../explanation/architecture.md](../explanation/architecture.md) — 層構造とデータフロー
 2. [../CONTRIBUTING.md](../CONTRIBUTING.md) — 機能追加のフロー（辞書→Desktop→domain→BFF）
 3. コード正本ファイル:
    - `src/backend/service/lineService.ts`（ビジネスロジック）

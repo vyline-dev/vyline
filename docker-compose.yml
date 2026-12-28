@@ -14,7 +14,7 @@ services:
       # S-01: 既定 false は明示の選択。コンテナ内では公開ポート経由の
       # トラフィックが Docker ゲートウェイ IP で届くため、ホスト由来の
       # LAN モード推論はここでは適用しない。認証プロキシ
-      # (docs/selfhosting.md の 4a) なしで VYLINE_BIND_ADDRESS=0.0.0.0 に
+      # (docs/how-to/selfhosting.md の 4a) なしで VYLINE_BIND_ADDRESS=0.0.0.0 に
       # すると、認証なしで LAN に公開される。ほかの端末からは
       # tailscale serve を使う (同 3)。
       - VYLINE_LAN_ACCESS=${VYLINE_LAN_ACCESS:-false}
@@ -22,7 +22,7 @@ services:
       - VYLINE_DATA_DIR=/app/data
       - VYLINE_STORAGE_DIR=/app/storage
       # 必要に応じて設定
-      # 認証プロキシの JWT の検証 (docs/selfhosting.md の 4a)。.env に書いた値を渡す。
+      # 認証プロキシの JWT の検証 (docs/how-to/selfhosting.md の 4a)。.env に書いた値を渡す。
       - VYLINE_JWT_ISSUER=${VYLINE_JWT_ISSUER:-}
       - VYLINE_JWT_AUD=${VYLINE_JWT_AUD:-}
       - VYLINE_JWT_HEADER=${VYLINE_JWT_HEADER:-}
