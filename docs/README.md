@@ -20,16 +20,16 @@ Vyline のドキュメントはすべてこの `docs/` にあります。入口�
 | [install/cli.md](./install/cli.md) | Bun と `vyl` で起動する（全 OS 共通） |
 | [features.md](./features.md) / [features.en.md](./features.en.md) | 機能の案内と制限 |
 | [feature-capabilities.md](./feature-capabilities.md) | 機能ごとの実装・検証状況 |
-| [user-guide/update.md](./user-guide/update.md) | アップデート |
-| [user-guide/themes.md](./user-guide/themes.md) | テーマの作り方 |
-| [user-guide/animation-modes.md](./user-guide/animation-modes.md) | アニメーションモード |
-| [user-guide/safe-sending.md](./user-guide/safe-sending.md) | 送信結果が不明・拒否・制限のときの扱い |
-| [user-guide/vyline-backup-restore.md](./user-guide/vyline-backup-restore.md) | VylineBackup の保存と復元 |
-| [user-guide/ios-backup-restore.md](./user-guide/ios-backup-restore.md) | iOS の暗号化バックアップから履歴を取り込む |
-| [user-guide/desktop-history-restore.md](./user-guide/desktop-history-restore.md) | Windows LINE Desktop の履歴を取り込む |
-| [user-guide/error-handling.md](./user-guide/error-handling.md) / [English](./user-guide/error-handling.en.md) | エラー表示と復旧 |
-| [user-guide/privacy-and-data.md](./user-guide/privacy-and-data.md) / [English](./user-guide/privacy-and-data.en.md) | データ保存、AI、サポートログの注意 |
-| [user-guide/custom-client.md](./user-guide/custom-client.md) | カスタムクライアントの作り方 |
+| [how-to/update.md](./how-to/update.md) | アップデート |
+| [how-to/themes.md](./how-to/themes.md) | テーマの作り方 |
+| [explanation/animation-modes.md](./explanation/animation-modes.md) | アニメーションモード |
+| [explanation/safe-sending.md](./explanation/safe-sending.md) | 送信結果が不明・拒否・制限のときの扱い |
+| [reference/vyline-backup-restore.md](./reference/vyline-backup-restore.md) | VylineBackup の保存と復元 |
+| [how-to/ios-backup-restore.md](./how-to/ios-backup-restore.md) | iOS の暗号化バックアップから履歴を取り込む |
+| [how-to/desktop-history-restore.md](./how-to/desktop-history-restore.md) | Windows LINE Desktop の履歴を取り込む |
+| [explanation/error-handling.md](./explanation/error-handling.md) / [English](./explanation/error-handling.en.md) | エラー表示と復旧 |
+| [explanation/privacy-and-data.md](./explanation/privacy-and-data.md) / [English](./explanation/privacy-and-data.en.md) | データ保存、AI、サポートログの注意 |
+| [how-to/custom-client.md](./how-to/custom-client.md) | カスタムクライアントの作り方 |
 | [setup-account-handoff-debug.md](./setup-account-handoff-debug.md) | Setup、設定の引継ぎ、診断ログ |
 | [subdevices.md](./subdevices.md) | サブデバイス接続 |
 | [openchat-square.md](./openchat-square.md) / [English](./openchat-square.en.md) | OpenChat / Square（Beta） |

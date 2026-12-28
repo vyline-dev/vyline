@@ -28,7 +28,7 @@
 <p align="center"><a href="https://vyline-dev.github.io/vyline/#start">Installation tour</a> · <a href="docs/features.en.md">Explore features</a> · <a href="https://vyline-dev.github.io/vyline/#docs">Find documentation by task</a> · <a href="links/">Related repositories</a> (Japanese only)</p>
 
 > [!CAUTION]
-> Vyline is an unofficial client and is not affiliated with LINE Corporation or LY Corporation. Understand the risks to your account and data, as well as LINE's terms, before using it. See [Privacy and Data](docs/user-guide/privacy-and-data.en.md).
+> Vyline is an unofficial client and is not affiliated with LINE Corporation or LY Corporation. Understand the risks to your account and data, as well as LINE's terms, before using it. See [Privacy and Data](docs/explanation/privacy-and-data.en.md).
 
 > [!NOTE]
 > **v1.2.5 is the current stable release and development baseline.** Refreshes the icons, reorganizes the APIs, and fixes security issues. [Release](https://github.com/vyline-dev/vyline/releases/tag/v1.2.5) · [Changelog](CHANGELOG.md) (Japanese only)
@@ -61,12 +61,12 @@ See the [Feature Guide](docs/features.en.md) for descriptions and limitations an
 
 For a command-first setup, the **Bun + vyl CLI** works the same on Windows, macOS, and Linux. [Register and start vyl](docs/install/cli.md) (Japanese only)
 
-Continue with [Login and initial setup](docs/start-here.md#ログインと初回設定) (Japanese only). Read the [Update Guide](docs/user-guide/update.md) (Japanese only) before updating.
+Continue with [Login and initial setup](docs/start-here.md#ログインと初回設定) (Japanese only). Read the [Update Guide](docs/how-to/update.md) (Japanese only) before updating.
 Verify downloads against [SHA256SUMS.txt](https://github.com/vyline-dev/vyline/releases/download/v1.2.5/SHA256SUMS.txt).
 
 ## Before you use Vyline
 
-Vyline is not an official LINE app. When using an external server, verify where credentials and chat history are stored. Some AI features send entered or explicitly selected content to Yahoo Agent I. Details and opt-out instructions are in [Privacy and Data](docs/user-guide/privacy-and-data.en.md).
+Vyline is not an official LINE app. When using an external server, verify where credentials and chat history are stored. Some AI features send entered or explicitly selected content to Yahoo Agent I. Details and opt-out instructions are in [Privacy and Data](docs/explanation/privacy-and-data.en.md).
 
 ## Documentation
 
@@ -120,7 +120,7 @@ Vyline can import chat history from the official LINE Desktop application instal
 
 ### Privacy policy
 
-This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. See [Privacy and Data](docs/user-guide/privacy-and-data.en.md) for details.
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. See [Privacy and Data](docs/explanation/privacy-and-data.en.md) for details.
 
 ## Deploy
 

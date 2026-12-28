@@ -28,7 +28,7 @@
 <p align="center"><a href="https://vyline-dev.github.io/vyline/#start">導入ツアー</a> · <a href="docs/features.md">機能を知る</a> · <a href="https://vyline-dev.github.io/vyline/#docs">目的からドキュメントを探す</a> · <a href="links/">関連リポジトリ</a></p>
 
 > [!CAUTION]
-> VylineはLINE株式会社およびLY Corporationとは関係のない非公式クライアントです。利用規約やアカウント、データに関するリスクを理解したうえで使用してください。[プライバシーとデータ](docs/user-guide/privacy-and-data.md)
+> VylineはLINE株式会社およびLY Corporationとは関係のない非公式クライアントです。利用規約やアカウント、データに関するリスクを理解したうえで使用してください。[プライバシーとデータ](docs/explanation/privacy-and-data.md)
 
 > [!NOTE]
 > **v1.2.5を現在の安定版・開発の基準点とします。** アイコン刷新と API の整理、セキュリティの修正を行いました。[リリース](https://github.com/vyline-dev/vyline/releases/tag/v1.2.5) · [変更履歴](CHANGELOG.md)
@@ -61,12 +61,12 @@ VylineはLINEのトークを送受信・管理するオープンソースクラ�
 
 コマンドから始めるなら、Windows・macOS・Linuxで共通の **Bun + vyl CLI** が使えます。[vylを登録して起動する](docs/install/cli.md)
 
-導入後は[ログインと初回設定](docs/start-here.md#ログインと初回設定)へ。更新前は[アップデートガイド](docs/user-guide/update.md)を確認してください。
+導入後は[ログインと初回設定](docs/start-here.md#ログインと初回設定)へ。更新前は[アップデートガイド](docs/how-to/update.md)を確認してください。
 配布物の整合性は[SHA256SUMS.txt](https://github.com/vyline-dev/vyline/releases/download/v1.2.5/SHA256SUMS.txt)で確認できます。
 
 ## 利用前の注意
 
-VylineはLINEの公式アプリではありません。外部サーバー利用時は認証情報や履歴の保管先を確認してください。AI機能では、入力または明示的に選択した内容がYahooのAgent Iへ送信される場合があります。詳細と無効化方法は[プライバシーとデータ](docs/user-guide/privacy-and-data.md)をご覧ください。
+VylineはLINEの公式アプリではありません。外部サーバー利用時は認証情報や履歴の保管先を確認してください。AI機能では、入力または明示的に選択した内容がYahooのAgent Iへ送信される場合があります。詳細と無効化方法は[プライバシーとデータ](docs/explanation/privacy-and-data.md)をご覧ください。
 
 ## ドキュメント
 
@@ -121,7 +121,7 @@ Vyline には、同じ PC にインストールされた公式 LINE Desktop ア�
 
 ### Privacy policy
 
-このプログラムは、ユーザーまたはインストール・操作する人が明示的に求めた場合を除き、他のネットワークシステムへ情報を転送しません。詳細は[プライバシーとデータ](docs/user-guide/privacy-and-data.md)をご覧ください。
+このプログラムは、ユーザーまたはインストール・操作する人が明示的に求めた場合を除き、他のネットワークシステムへ情報を転送しません。詳細は[プライバシーとデータ](docs/explanation/privacy-and-data.md)をご覧ください。
 
 ## デプロイ
 

@@ -39,8 +39,8 @@ sha256sum Vyline-linux-x64-1.2.4.tar.gz
 ディスプレイのないサーバー用途には[Docker](./docker.md)が適しています。
 
 データの保存先は `${XDG_DATA_HOME:-~/.local/share}/Vyline/` です。
-更新前は[バックアップ](../user-guide/vyline-backup-restore.md)を作成します。
+更新前は[バックアップ](../reference/vyline-backup-restore.md)を作成します。
 
 ## 次に読む
 
-[ログインと初回設定](../start-here.md#ログインと初回設定) · [更新する](../user-guide/update.md) · [Windows](./windows.md) · [macOS](./macos.md) · [Docker](./docker.md)
+[ログインと初回設定](../start-here.md#ログインと初回設定) · [更新する](../how-to/update.md) · [Windows](./windows.md) · [macOS](./macos.md) · [Docker](./docker.md)

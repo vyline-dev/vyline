@@ -13,7 +13,7 @@ Vyline の文書は「現在仕様」「調査記録」「作業計画」を混�
 | リリース基準・履歴 | `docs/changes/releases.md`, `CHANGELOG.md` | 現行基準はv1.2.4、古い仕様はhistoryへ |
 | OS別インストール | `docs/install/` | READMEと導入ツアーはこの手順へ案内 |
 | 公開ドキュメントサイト | `website/`, `scripts/build-landing.ts` | 明示した公開リストからMarkdownを生成／解析と作業計画は検索に混ぜない |
-| プライバシーとデータ | `docs/user-guide/privacy-and-data.md` | 保存先・AI送信・サポートログの注意 |
+| プライバシーとデータ | `docs/explanation/privacy-and-data.md` | 保存先・AI送信・サポートログの注意 |
 | 機能の検証状態 | `docs/feature-capabilities.md` | `verified / partial / unverified / unsupported` の定義もここ |
 | アーキテクチャ | `docs/architecture.md` | 実コードと食い違う場合はコードを再確認して更新 |
 | 開発手順 | `docs/developers/index.md`, `docs/development.md`, `docs/CONTRIBUTING.md` | 人間向け |
@@ -22,7 +22,7 @@ Vyline の文書は「現在仕様」「調査記録」「作業計画」を混�
 | LINE RPC 対応 | `packages/protocol/src/dictionary/rpcMap.ts`, `docs/protocol/dictionary.md`, `docs/api-rpc-mapping.md` | RPC 名・path・consumer chain の根拠 |
 | Security | `docs/security/threat-model.md`, `docs/security/forward-secrecy.md`, `docs/security/findings-2026-08-31.md`, `docs/security/e2ee-closeout.md`, `docs/security/chatstore-encryption-design.md`, `docs/security/self-key-rotation-design.md` | 個別の過去調査は analysis へ |
 | Performance | `docs/performance.md` | ベンチマーク条件と結果を併記 |
-| 配布 / 更新 | `docs/distribution.md`, `docs/user-guide/update.md` | 配布者向けと利用者向けを分離 |
+| 配布 / 更新 | `docs/distribution.md`, `docs/how-to/update.md` | 配布者向けと利用者向けを分離 |
 | Self-host | `docs/selfhosting.md`, `docs/deployment/docker.md` | 運用と Docker 手順 |
 | 調査履歴 | `docs-internal/analysis/` | 現在仕様の正本にはしない |
 | 進捗 / 計画 | `docs-internal/tasks/STATUS.md`, `docs-internal/tasks/PHASES.md`, `docs-internal/tasks/` | 実装済み断言の根拠にはしない |
@@ -31,7 +31,9 @@ Vyline の文書は「現在仕様」「調査記録」「作業計画」を混�
 
 ## フォルダの役割
 
-- `user-guide/`: 一般利用者の具体的な操作。
+- `how-to/`: 目的別の手順（〜するには）。利用者がすでに使っていて、1つの目標を達成したいときの案内。
+- `explanation/`: 背景と文脈。なぜそうなっているか、設計の理由。
+- `reference/`: 技術的な記述（仕様）。何がどうなっているか。
 - `developers/`: 開発者向け導線、実装ガイド、CLI。
 - `design/`: 設計メモ。現在仕様の正本にはしない。
 - `api/`, `protocol/`: 公開 API と LINE protocol/RPC。

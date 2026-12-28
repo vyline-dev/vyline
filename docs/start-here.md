@@ -5,7 +5,7 @@
 このページは、Vylineを初めて使う人向けの入口です。
 現在の安定版は **1.2.4** です。
 [操作できる導入ツアー](https://vyline-dev.github.io/vyline/#start)でも手順を確認できます。
-VylineはLINE非公式のクライアントです。利用前に[プライバシーとデータ](./user-guide/privacy-and-data.md)を確認してください。
+VylineはLINE非公式のクライアントです。利用前に[プライバシーとデータ](./explanation/privacy-and-data.md)を確認してください。
 
 ## 環境を選ぶ
 
@@ -35,13 +35,13 @@ QRコードの期限が切れた場合は、VylineでQRコードを再発行し�
 ## 使い始めたら
 
 1. [機能ガイド](./features.md)から会話や表示の使い方を確認します。
-2. 更新前や大きな設定変更前はSnapshot / VylineBackupを作成します。[更新手順](./user-guide/update.md)を確認してください。
-3. 別環境へ設定を移す場合は設定画面の引継ぎ機能を使います。引継ぎZIPには認証トークンやE2EE鍵を含めません。履歴は[VylineBackup](user-guide/vyline-backup-restore.md)で別に扱います。
+2. 更新前や大きな設定変更前はSnapshot / VylineBackupを作成します。[更新手順](./how-to/update.md)を確認してください。
+3. 別環境へ設定を移す場合は設定画面の引継ぎ機能を使います。引継ぎZIPには認証トークンやE2EE鍵を含めません。履歴は[VylineBackup](reference/vyline-backup-restore.md)で別に扱います。
 
 ## Backup / Restore
 
 - 通常のデータ保護は Snapshot / VylineBackup を使います。
-- iOS ローカル暗号化バックアップからの履歴復元は専用機能です。現在の対応範囲と制限は [iOS backup restore guide](user-guide/ios-backup-restore.md) を確認してください。
+- iOS ローカル暗号化バックアップからの履歴復元は専用機能です。現在の対応範囲と制限は [iOS backup restore guide](how-to/ios-backup-restore.md) を確認してください。
 - 設定引継ぎ、VylineBackup、診断機能の実装上の詳細は [setup-account-handoff-debug.md](./setup-account-handoff-debug.md) にあります。
 
 ## 困ったとき

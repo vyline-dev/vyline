@@ -47,12 +47,12 @@ This guide brings together the user-facing feature summaries for stable **1.2.4*
 
 | Goal | Feature | Guide |
 | --- | --- | --- |
-| Save and restore chats and saved media | VylineBackup, with per-chat and text-only restore options | [Backup and restore](user-guide/vyline-backup-restore.md) |
+| Save and restore chats and saved media | VylineBackup, with per-chat and text-only restore options | [Backup and restore](reference/vyline-backup-restore.md) |
 | Move settings to another environment | Settings handoff ZIP, excluding authentication tokens and E2EE keys | [Settings handoff](./setup-account-handoff-debug.md) |
-| Import local iPhone history | Encrypted iOS backup import, subject to documented limitations | [iOS backup import](user-guide/ios-backup-restore.md) |
-| Update the application | Update notices and release downloads | [Update guide](./user-guide/update.md) |
+| Import local iPhone history | Encrypted iOS backup import, subject to documented limitations | [iOS backup import](how-to/ios-backup-restore.md) |
+| Update the application | Update notices and release downloads | [Update guide](./how-to/update.md) |
 
-For appearance, see [VyTheme](./user-guide/themes.md). Plugins can be installed and enabled from the Settings (Plugins) screen or via the management API (e.g. `GET /api/plugins`). What was removed in 1.0.2 was the old plugin platform (the vyline-plugin submodule); the current management API and settings UI exist. See the [plugin system](./developers/plugin-system.md) for details. There is no in-app plugin catalogue.
+For appearance, see [VyTheme](./how-to/themes.md). Plugins can be installed and enabled from the Settings (Plugins) screen or via the management API (e.g. `GET /api/plugins`). What was removed in 1.0.2 was the old plugin platform (the vyline-plugin submodule); the current management API and settings UI exist. See the [plugin system](./developers/plugin-system.md) for details. There is no in-app plugin catalogue.
 For integrations and hosting, see [Public API](./api/openapi.md), [Docker installation](./install/docker.md), and [Self-hosting](./selfhosting.md).
 See [Subdevices](./subdevices.md) for pairing another device.
 
