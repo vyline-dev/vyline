@@ -7,12 +7,13 @@
  * 呼び出し元（公式トークの表示）を壊さない。
  *
  * ライブ取得が失敗したときは、以前に取得できたチャットバーを
- * buddyMid ごとに覚えておき、それを返す。取得に成功したときだけ
+ * LINE アカウントと buddyMid の組ごとに覚えておき、それを返す。取得に成功したときだけ
  * キャッシュを更新する。キャッシュを返すときは fetched: false にし、
  * ライブ取得の成功と見せかけない。
  */
 
 import type * as LINETypes from "@vyline-dev/protocol/line-types";
+import { TtlCache } from "../cache.js";
 import { log, withTimeout } from "../runtime.js";
 import type { LineClient } from "./types.js";
 
@@ -34,22 +35,17 @@ export interface BuddyChatBarResult {
   fetched: boolean;
 }
 
-/** 最後に取得できたチャットバー。buddyMid ごと。ライブ取得の失敗時の代替。 */
+/** 最後に取得できたチャットバー。ライブ取得の失敗時の代替。 */
 type CachedChatBar = {
   richMenuId: string;
   chatBar: BuddyChatBarResult["chatBar"];
 };
 
 /**
- * チャットバーのキャッシュ。公式アカウントの数だけ増える（数十件程度）。
- * サーバーの再起動で消える。取得に成功したときだけ更新する。
+ * チャットバーのキャッシュ。リッチメニューは利用者ごとに違うことがあるため、
+ * キーは `${accountId}:${buddyMid}` にする。ログアウトとサーバーの再起動で消える。
  */
-const chatBarCache = new Map<string, CachedChatBar>();
-
-/** チャットバーのキャッシュを空にする。テスト用。 */
-export function clearChatBarCache(): void {
-  chatBarCache.clear();
-}
+const chatBarCache = new TtlCache<CachedChatBar>({ ttlMs: null, maxSize: 256 });
 
 /**
  * 公式アカウントのチャットバーを取得する。RPC 失敗時は例外を投げず
@@ -57,13 +53,15 @@ export function clearChatBarCache(): void {
  * requireClient 由来の NotLoggedInError が呼び出し元へ伝わる。
  */
 export async function fetchBuddyChatBar(
+  accountId: string,
   client: LineClient,
   buddyMid: string,
 ): Promise<BuddyChatBarResult> {
+  const cacheKey = `${accountId}:${buddyMid}`;
   // ライブ取得が失敗したときの返り値。キャッシュがあればそれを返し、
   // なければ chatBar は null。どちらも fetched: false にする。
   const failed = (): BuddyChatBarResult => {
-    const cached = chatBarCache.get(buddyMid);
+    const cached = chatBarCache.get(cacheKey);
     return {
       showRichMenu: false,
       richMenuId: cached?.richMenuId ?? null,
@@ -96,7 +94,7 @@ export async function fetchBuddyChatBar(
   // 58件全てで showRichMenu=false だった）。
   if (!richMenuId) {
     // メニューがないことが確定したので、古いキャッシュを消す。
-    chatBarCache.delete(buddyMid);
+    chatBarCache.delete(cacheKey);
     return { showRichMenu, richMenuId, chatBar: null, fetched: true };
   }
   try {
@@ -108,11 +106,11 @@ export async function fetchBuddyChatBar(
       "getBuddyChatBarV2",
     );
     // 取得に成功したときだけキャッシュを更新する。
-    chatBarCache.set(buddyMid, { richMenuId, chatBar });
+    chatBarCache.set(cacheKey, { richMenuId, chatBar });
     return { showRichMenu, richMenuId, chatBar, fetched: true };
   } catch (err) {
     log.warn({ buddyMid, err }, "getBuddyChatBarV2 failed, returning cached chat bar if any");
-    const cached = chatBarCache.get(buddyMid);
+    const cached = chatBarCache.get(cacheKey);
     // キャッシュが別の richMenuId のものなら、メニューが変わっているので返さない。
     if (cached && cached.richMenuId === richMenuId) {
       return { showRichMenu, richMenuId, chatBar: cached.chatBar, fetched: false };

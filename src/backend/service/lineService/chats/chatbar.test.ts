@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, test } from "bun:test";
-import { clearChatBarCache, fetchBuddyChatBar } from "./chatbar.js";
+import { clearRegisteredAccountCaches } from "../cache.js";
+import { fetchBuddyChatBar } from "./chatbar.js";
 import type { LineClient } from "./types.js";
 
+const ACCOUNT_ID = "acc-a";
+const OTHER_ACCOUNT_ID = "acc-b";
 const BUDDY_MID = "u00000000000000000000000000000abc";
 
 function fakeClient(overrides: {
@@ -38,13 +41,14 @@ const chatBar = {
 
 describe("fetchBuddyChatBar", () => {
   beforeEach(() => {
-    clearChatBarCache();
+    clearRegisteredAccountCaches(ACCOUNT_ID);
+    clearRegisteredAccountCaches(OTHER_ACCOUNT_ID);
   });
 
   test("2段呼びでチャットバーを返す", async () => {
     const calls: { detail: unknown[]; chatBar: unknown[] } = { detail: [], chatBar: [] };
     const client = fakeClient({ detail: detailWithMenu, chatBar, calls });
-    const result = await fetchBuddyChatBar(client, BUDDY_MID);
+    const result = await fetchBuddyChatBar(ACCOUNT_ID, client, BUDDY_MID);
     expect(result).toEqual({
       showRichMenu: true,
       richMenuId: "richmenu-abc",
@@ -73,7 +77,7 @@ describe("fetchBuddyChatBar", () => {
       chatBar,
       calls,
     });
-    const result = await fetchBuddyChatBar(client, BUDDY_MID);
+    const result = await fetchBuddyChatBar(ACCOUNT_ID, client, BUDDY_MID);
     expect(result).toEqual({ showRichMenu: false, richMenuId: null, chatBar: null, fetched: true });
     expect(calls.chatBar).toEqual([]);
   });
@@ -88,7 +92,7 @@ describe("fetchBuddyChatBar", () => {
       chatBar,
       calls,
     });
-    const result = await fetchBuddyChatBar(client, BUDDY_MID);
+    const result = await fetchBuddyChatBar(ACCOUNT_ID, client, BUDDY_MID);
     expect(result).toEqual({
       showRichMenu: false,
       richMenuId: "richmenu-abc",
@@ -116,14 +120,14 @@ describe("fetchBuddyChatBar", () => {
       chatBar,
       calls,
     });
-    const result = await fetchBuddyChatBar(client, BUDDY_MID);
+    const result = await fetchBuddyChatBar(ACCOUNT_ID, client, BUDDY_MID);
     expect(result).toEqual({ showRichMenu: true, richMenuId: null, chatBar: null, fetched: true });
     expect(calls.chatBar).toEqual([]);
   });
 
   test("getBuddyDetailWithPersonal の失敗は例外にせず null を返す", async () => {
     const client = fakeClient({ detailError: new Error("TalkException") });
-    const result = await fetchBuddyChatBar(client, BUDDY_MID);
+    const result = await fetchBuddyChatBar(ACCOUNT_ID, client, BUDDY_MID);
     expect(result).toEqual({
       showRichMenu: false,
       richMenuId: null,
@@ -134,7 +138,7 @@ describe("fetchBuddyChatBar", () => {
 
   test("getBuddyChatBarV2 の失敗は例外にせず richMenuId だけ返す", async () => {
     const client = fakeClient({ detail: detailWithMenu, chatBarError: new Error("TalkException") });
-    const result = await fetchBuddyChatBar(client, BUDDY_MID);
+    const result = await fetchBuddyChatBar(ACCOUNT_ID, client, BUDDY_MID);
     expect(result).toEqual({
       showRichMenu: true,
       richMenuId: "richmenu-abc",
@@ -145,10 +149,10 @@ describe("fetchBuddyChatBar", () => {
 
   test("取得に成功したあと detail の取得に失敗すると、キャッシュを fetched: false で返す", async () => {
     const ok = fakeClient({ detail: detailWithMenu, chatBar });
-    const first = await fetchBuddyChatBar(ok, BUDDY_MID);
+    const first = await fetchBuddyChatBar(ACCOUNT_ID, ok, BUDDY_MID);
     expect(first.fetched).toBe(true);
     const failing = fakeClient({ detailError: new Error("TalkException") });
-    const result = await fetchBuddyChatBar(failing, BUDDY_MID);
+    const result = await fetchBuddyChatBar(ACCOUNT_ID, failing, BUDDY_MID);
     expect(result).toEqual({
       showRichMenu: false,
       richMenuId: "richmenu-abc",
@@ -159,12 +163,12 @@ describe("fetchBuddyChatBar", () => {
 
   test("V2 の取得に失敗しても richMenuId が同じならキャッシュを返す", async () => {
     const ok = fakeClient({ detail: detailWithMenu, chatBar });
-    await fetchBuddyChatBar(ok, BUDDY_MID);
+    await fetchBuddyChatBar(ACCOUNT_ID, ok, BUDDY_MID);
     const failing = fakeClient({
       detail: detailWithMenu,
       chatBarError: new Error("TalkException"),
     });
-    const result = await fetchBuddyChatBar(failing, BUDDY_MID);
+    const result = await fetchBuddyChatBar(ACCOUNT_ID, failing, BUDDY_MID);
     expect(result).toEqual({
       showRichMenu: true,
       richMenuId: "richmenu-abc",
@@ -175,7 +179,7 @@ describe("fetchBuddyChatBar", () => {
 
   test("V2 の取得に失敗して richMenuId が変わっていたらキャッシュを返さない", async () => {
     const ok = fakeClient({ detail: detailWithMenu, chatBar });
-    await fetchBuddyChatBar(ok, BUDDY_MID);
+    await fetchBuddyChatBar(ACCOUNT_ID, ok, BUDDY_MID);
     const changed = fakeClient({
       detail: {
         buddyDetail: { showRichMenu: true, richMenuRevision: 1798089544 },
@@ -183,7 +187,7 @@ describe("fetchBuddyChatBar", () => {
       },
       chatBarError: new Error("TalkException"),
     });
-    const result = await fetchBuddyChatBar(changed, BUDDY_MID);
+    const result = await fetchBuddyChatBar(ACCOUNT_ID, changed, BUDDY_MID);
     expect(result).toEqual({
       showRichMenu: true,
       richMenuId: "richmenu-xyz",
@@ -194,7 +198,7 @@ describe("fetchBuddyChatBar", () => {
 
   test("ライブ取得で richMenuId がなくなるとキャッシュが消える", async () => {
     const ok = fakeClient({ detail: detailWithMenu, chatBar });
-    await fetchBuddyChatBar(ok, BUDDY_MID);
+    await fetchBuddyChatBar(ACCOUNT_ID, ok, BUDDY_MID);
     const gone = fakeClient({
       detail: {
         buddyDetail: { showRichMenu: false, richMenuRevision: 0 },
@@ -202,7 +206,7 @@ describe("fetchBuddyChatBar", () => {
       },
       chatBar,
     });
-    const cleared = await fetchBuddyChatBar(gone, BUDDY_MID);
+    const cleared = await fetchBuddyChatBar(ACCOUNT_ID, gone, BUDDY_MID);
     expect(cleared).toEqual({
       showRichMenu: false,
       richMenuId: null,
@@ -211,7 +215,7 @@ describe("fetchBuddyChatBar", () => {
     });
     // このあと取得に失敗しても、消えたキャッシュは返らない。
     const failing = fakeClient({ detailError: new Error("TalkException") });
-    const result = await fetchBuddyChatBar(failing, BUDDY_MID);
+    const result = await fetchBuddyChatBar(ACCOUNT_ID, failing, BUDDY_MID);
     expect(result).toEqual({
       showRichMenu: false,
       richMenuId: null,
@@ -222,14 +226,36 @@ describe("fetchBuddyChatBar", () => {
 
   test("取得の失敗ではキャッシュが上書きされない", async () => {
     const ok = fakeClient({ detail: detailWithMenu, chatBar });
-    await fetchBuddyChatBar(ok, BUDDY_MID);
+    await fetchBuddyChatBar(ACCOUNT_ID, ok, BUDDY_MID);
     // detail の取得に失敗しても、キャッシュは残る。
     const failing = fakeClient({ detailError: new Error("TalkException") });
-    const first = await fetchBuddyChatBar(failing, BUDDY_MID);
+    const first = await fetchBuddyChatBar(ACCOUNT_ID, failing, BUDDY_MID);
     expect(first.chatBar).toEqual(chatBar);
     // もう一度失敗しても、同じキャッシュが返る。
-    const second = await fetchBuddyChatBar(failing, BUDDY_MID);
+    const second = await fetchBuddyChatBar(ACCOUNT_ID, failing, BUDDY_MID);
     expect(second.chatBar).toEqual(chatBar);
     expect(second.fetched).toBe(false);
+  });
+
+  test("別のアカウントのキャッシュは返さない", async () => {
+    const ok = fakeClient({ detail: detailWithMenu, chatBar });
+    await fetchBuddyChatBar(ACCOUNT_ID, ok, BUDDY_MID);
+    const failing = fakeClient({ detailError: new Error("TalkException") });
+    const result = await fetchBuddyChatBar(OTHER_ACCOUNT_ID, failing, BUDDY_MID);
+    expect(result).toEqual({
+      showRichMenu: false,
+      richMenuId: null,
+      chatBar: null,
+      fetched: false,
+    });
+  });
+
+  test("ログアウトでアカウントのキャッシュが消える", async () => {
+    const ok = fakeClient({ detail: detailWithMenu, chatBar });
+    await fetchBuddyChatBar(ACCOUNT_ID, ok, BUDDY_MID);
+    clearRegisteredAccountCaches(ACCOUNT_ID);
+    const failing = fakeClient({ detailError: new Error("TalkException") });
+    const result = await fetchBuddyChatBar(ACCOUNT_ID, failing, BUDDY_MID);
+    expect(result.chatBar).toBeNull();
   });
 });
