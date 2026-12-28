@@ -216,7 +216,7 @@ export class E2EE {
         // スカラー 32B のはずなので、長さ・非ゼロを厳密に検査し、不正な鍵を
         // 採用しない（改変検出時は例外にして呼び出し側の再取得に委ねる）。
         // wire 形式は LINE 仕様のため変えられない。完全な改変検出は
-        // メッセージ復号時の GCM タグ検証に依存する。docs/security/e2ee-protocol-hardening.md 参照。
+        // メッセージ復号時の GCM タグ検証に依存する。docs/explanation/security/e2ee-protocol-hardening.md 参照。
         if (plainText.length !== 32 || plainText.every((b) => b === 0)) {
           this.e2eeLog("getE2EELocalPublicKeyGroupKeyInvalid", {
             mid,
