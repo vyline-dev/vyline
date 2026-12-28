@@ -51,7 +51,7 @@ VylineClient (@vyline-dev/protocol/stack + Desktop patches)
 | RPC 辞書               | `src/dictionary/rpcMap.ts`                        |
 | Desktop 差分 CLI       | `src/tools/reportDesktopDelta.ts`                 |
 
-ドキュメント: [docs/protocol/dictionary.md](https://github.com/vyline-dev/vyline/blob/main/docs/protocol/dictionary.md) / [docs/CONTRIBUTING.md](https://github.com/vyline-dev/vyline/blob/main/docs/CONTRIBUTING.md)
+ドキュメント: [docs/reference/protocol/dictionary.md](https://github.com/vyline-dev/vyline/blob/main/docs/reference/protocol/dictionary.md) / [docs/CONTRIBUTING.md](https://github.com/vyline-dev/vyline/blob/main/docs/CONTRIBUTING.md)
 
 Backend (アプリ本体) は、`src/backend/vyline/profileBridge.ts` 経由で `VylineUpdater` を起動時に初期化する。
 

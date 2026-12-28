@@ -267,7 +267,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "obs.line-apps.com",
       ],
     },
-    analysisDocs: ["docs-internal/analysis/avatar-profile-api.md", "docs/protocol/dictionary.md"],
+    analysisDocs: ["docs/reference/protocol/dictionary.md"],
   },
 
   "profile-contacts": {
@@ -291,7 +291,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "CONTACT_SETTING_DELETE",
       ],
     },
-    analysisDocs: ["docs-internal/analysis/avatar-profile-api.md", "docs/protocol/dictionary.md"],
+    analysisDocs: ["docs/reference/protocol/dictionary.md"],
   },
 
   "chat-admin": {
@@ -316,7 +316,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "obs.line-apps.com",
       ],
     },
-    analysisDocs: ["docs-internal/analysis/avatar-profile-api.md", "docs/protocol/dictionary.md"],
+    analysisDocs: ["docs/reference/protocol/dictionary.md"],
   },
 
   "sync-events": {
