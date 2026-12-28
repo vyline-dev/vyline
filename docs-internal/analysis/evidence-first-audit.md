@@ -131,7 +131,7 @@ OPENAPI_ONLY:   GET /line/{accountId}/call/ws
   - 実 BFF に存在する route coverage を追加。
 - `backend/src/api/line.ts`
   - duplicate cache delete route を除去。
-- `docs/protocol/dictionary.md`
+- `docs/reference/protocol/dictionary.md`
   - `/S4`, `/RE4`, `/SQ1` の boundary と Desktop evidence/hash を更新。
   - stale profile/contact route を修正。
 - `docs/CONTRIBUTING.md`, `docs/architecture.md`, `docs/onboarding.md`
@@ -260,4 +260,4 @@ backend/src/service/lineService.readReceipts.test.ts
 
 - `docs/feature-capabilities.md`
 - `docs/api-rpc-mapping.md`
-- `docs/protocol/dictionary.md`
+- `docs/reference/protocol/dictionary.md`

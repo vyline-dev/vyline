@@ -53,7 +53,7 @@ This guide brings together the user-facing feature summaries for stable **1.2.4*
 | Update the application | Update notices and release downloads | [Update guide](./how-to/update.md) |
 
 For appearance, see [VyTheme](./how-to/themes.md). Plugins can be installed and enabled from the Settings (Plugins) screen or via the management API (e.g. `GET /api/plugins`). What was removed in 1.0.2 was the old plugin platform (the vyline-plugin submodule); the current management API and settings UI exist. See the [plugin system](./developers/plugin-system.md) for details. There is no in-app plugin catalogue.
-For integrations and hosting, see [Public API](./api/openapi.md), [Docker installation](./install/docker.md), and [Self-hosting](./selfhosting.md).
+For integrations and hosting, see [Public API](./reference/api/openapi.md), [Docker installation](./install/docker.md), and [Self-hosting](./selfhosting.md).
 See [Subdevices](./subdevices.md) for pairing another device.
 
 ## Verification

@@ -142,7 +142,7 @@
 
 ### domain facade（新規機能の推奨経路）
 
-`wrapSession(client).profile` / `.chat` / `.contacts` / `.talk` — 詳細は [protocol/dictionary.md](./protocol/dictionary.md)
+`wrapSession(client).profile` / `.chat` / `.contacts` / `.talk` — 詳細は [reference/protocol/dictionary.md](./reference/protocol/dictionary.md)
 
 ### 互換レイヤの関係
 
@@ -160,5 +160,5 @@ Desktop 調査フロー: [tools/find-native-symbol.md](./tools/find-native-symbo
 
 - [onboarding.md](./onboarding.md)
 - [CONTRIBUTING.md](./CONTRIBUTING.md)
-- [protocol/dictionary.md](./protocol/dictionary.md)
+- [reference/protocol/dictionary.md](./reference/protocol/dictionary.md)
 - [development.md](./development.md)

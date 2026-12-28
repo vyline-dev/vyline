@@ -9,7 +9,7 @@ Vyline バックエンドは 2 種類の API を持つ。
 | 公開 REST API | `/v1` (`/api/v1`) | Bearer トークン | `src/backend/api/public.ts` |
 | BFF（フロントエンド内部 API） | `/api` | ローカルセッション | `src/backend/api/routes.ts` から読む各ルーター |
 
-設定・引継ぎ・診断ログも BFF API として実装されている。用途と入出力は [setup-account-handoff-debug.md](../setup-account-handoff-debug.md) を参照する。主な prefix は `/api/settings/accounts`、`/api/handoff`、`/api/diagnostics`。
+設定・引継ぎ・診断ログも BFF API として実装されている。用途と入出力は [setup-account-handoff-debug.md](../../setup-account-handoff-debug.md) を参照する。主な prefix は `/api/settings/accounts`、`/api/handoff`、`/api/diagnostics`。
 
 ## ルート
 

@@ -34,6 +34,6 @@ agents は `bun run vyline:delta` のレポートが指す feature ごとに、�
 
 - 新規参入: [onboarding.md](../../docs/onboarding.md)
 - 貢献フロー: [CONTRIBUTING.md](../../docs/CONTRIBUTING.md)
-- RPC 辞書: [protocol/dictionary.md](../../docs/protocol/dictionary.md)
+- RPC 辞書: [reference/protocol/dictionary.md](../../docs/reference/protocol/dictionary.md)
 
 Desktop 差分ツール: [docs/tools/desktop-delta.md](../../docs/tools/desktop-delta.md)

@@ -127,6 +127,6 @@ GitHub Actions
 
 - [監査 Findings](./findings-2026-08-31.md)
 - [E2EE の前方秘匿性について](./forward-secrecy.md)
-- [アーキテクチャ](../architecture.md)
-- [セルフホスト](../selfhosting.md)
-- [配布](../distribution.md)
+- [アーキテクチャ](../../architecture.md)
+- [セルフホスト](../../selfhosting.md)
+- [配布](../../distribution.md)

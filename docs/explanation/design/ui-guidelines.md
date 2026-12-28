@@ -10,7 +10,7 @@ Vyline の UI の方向性と原則をまとめたものです。Google の Mate
 
 関連ドキュメント：
 
-- `docs/design/ai-slop-ui-review.md` — AI 生成 UI の均質化と、入力欄デザインの調査。このガイドラインの考え方の出発点です。
+- `docs/explanation/design/ai-slop-ui-review.md` — AI 生成 UI の均質化と、入力欄デザインの調査。このガイドラインの考え方の出発点です。
 - `src/desktop/src/pages/UiCatalogPage.tsx` — UI カタログ。実際のコンポーネントの見た目と挙動を確認できる画面です。新しい UI を作るときは、まずここで既存の部品を確認してください。
 
 ## 1. 原則

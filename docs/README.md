@@ -47,22 +47,22 @@ Vyline のドキュメントはすべてこの `docs/` にあります。入口�
 | [deployment/container-builds.md](./deployment/container-builds.md) | コンテナイメージの CI |
 | [distribution.md](./distribution.md) | 配布、アップデーター、リリース手順 |
 | [versioning.md](./versioning.md) | プロダクトと workspace のバージョン |
-| [security/threat-model.md](./security/threat-model.md) | 信頼境界と攻撃面 |
-| [security/forward-secrecy.md](./security/forward-secrecy.md) | E2EE に前方秘匿性がないことと緩和策 |
-| [security/findings-2026-08-31.md](./security/findings-2026-08-31.md) | 2026-08-31 のセキュリティ監査結果 |
-| [security/e2ee-protocol-hardening.md](./security/e2ee-protocol-hardening.md) | E2EE プロトコル層ハードニング（M4・M5・M6・M7・L1・L2・L3） |
-| [security/e2ee-closeout.md](./security/e2ee-closeout.md) | E2EE closeout 一覧（実装せず文書化で締める項目の結論） |
-| [security/chatstore-encryption-design.md](./security/chatstore-encryption-design.md) | chatStore 暗号化の設計（SQLCipher 化の実現可能性と選択肢） |
-| [security/self-key-rotation-design.md](./security/self-key-rotation-design.md) | 自己鍵ローテーションの設計（H3 緩和策のフォローアップ設計） |
+| [explanation/security/threat-model.md](./explanation/security/threat-model.md) | 信頼境界と攻撃面 |
+| [explanation/security/forward-secrecy.md](./explanation/security/forward-secrecy.md) | E2EE に前方秘匿性がないことと緩和策 |
+| [explanation/security/findings-2026-08-31.md](./explanation/security/findings-2026-08-31.md) | 2026-08-31 のセキュリティ監査結果 |
+| [explanation/security/e2ee-protocol-hardening.md](./explanation/security/e2ee-protocol-hardening.md) | E2EE プロトコル層ハードニング（M4・M5・M6・M7・L1・L2・L3） |
+| [explanation/security/e2ee-closeout.md](./explanation/security/e2ee-closeout.md) | E2EE closeout 一覧（実装せず文書化で締める項目の結論） |
+| [explanation/security/chatstore-encryption-design.md](./explanation/security/chatstore-encryption-design.md) | chatStore 暗号化の設計（SQLCipher 化の実現可能性と選択肢） |
+| [explanation/security/self-key-rotation-design.md](./explanation/security/self-key-rotation-design.md) | 自己鍵ローテーションの設計（H3 緩和策のフォローアップ設計） |
 
 ## API
 
 | ドキュメント | 内容 |
 | --- | --- |
-| [api/openapi.md](./api/openapi.md) | OpenAPI / Swagger |
-| [api/public-api.md](./api/public-api.md) | アカウント固定の API トークンと HTTPS 運用 |
-| [api/mcp.md](./api/mcp.md) | 読み取り専用の MCP Server |
-| [api/media-batch.md](./api/media-batch.md) | 複数メディアの一括送信 |
+| [reference/api/openapi.md](./reference/api/openapi.md) | OpenAPI / Swagger |
+| [reference/api/public-api.md](./reference/api/public-api.md) | アカウント固定の API トークンと HTTPS 運用 |
+| [reference/api/mcp.md](./reference/api/mcp.md) | 読み取り専用の MCP Server |
+| [reference/api/media-batch.md](./reference/api/media-batch.md) | 複数メディアの一括送信 |
 | [api-rpc-mapping.md](./api-rpc-mapping.md) | BFF API と LINE RPC の対応 |
 | [theme-api.md](./theme-api.md) | VyTheme API |
 
@@ -81,7 +81,7 @@ Vyline のドキュメントはすべてこの `docs/` にあります。入口�
 | [developers/multi-account.md](./developers/multi-account.md) | 複数アカウントのデータ分離 |
 | [developers/vyl-cli.md](./developers/vyl-cli.md) | `vyl` CLI |
 | [developers/backend-cli.md](./developers/backend-cli.md) | GUI なしでアカウント・履歴・既読を操作する `bun run cli` |
-| [protocol/dictionary.md](./protocol/dictionary.md) | RPC 辞書と Desktop 検証表 |
+| [reference/protocol/dictionary.md](./reference/protocol/dictionary.md) | RPC 辞書と Desktop 検証表 |
 | [tools/vyline-search.md](./tools/vyline-search.md) | Desktop 解析ツール（[免責](./tools/DISCLAIMER.md)、[unpack](./tools/unpack.md)、[find-native](./tools/find-native-symbol.md)、[delta](./tools/desktop-delta.md)） |
 | [templates/](../docs-internal/templates/) | 新規ドキュメントの雛形 |
 | [../CHANGELOG.md](../CHANGELOG.md) | 変更履歴 |
@@ -95,7 +95,7 @@ Vyline のドキュメントはすべてこの `docs/` にあります。入口�
 | 場所 | 内容 |
 | --- | --- |
 | [analysis/](../docs-internal/analysis/README.md) | 機能別の解析メモ |
-| [design/](./design/) | 設計メモと監査 |
+| [explanation/design/](./explanation/design/) | 設計メモと監査 |
 | [../docs-internal/tasks/STATUS.md](../docs-internal/tasks/STATUS.md) / [PHASES.md](../docs-internal/tasks/PHASES.md) | 進捗ボードとフェーズの受け入れ条件 |
 | [tasks/](../docs-internal/tasks/) | 個別の計画と残作業 |
 | [sessions/](../docs-internal/sessions/) | 作業セッションの記録 |

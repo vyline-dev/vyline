@@ -43,10 +43,10 @@ export const documents = [
   ["docs/feature-capabilities.md", "開発", "機能の検証状況", "実装と実LINE環境での検証を区別する"],
   ["docs/developers/index.md", "開発", "開発に参加する", "環境構築とコードの入口"],
   ["docs/architecture.md", "開発", "アーキテクチャ", "フロントエンドからプロトコルまで"],
-  ["docs/api/openapi.md", "開発", "公開API", "HTTP APIとOpenAPIの参照"],
+  ["docs/reference/api/openapi.md", "開発", "公開API", "HTTP APIとOpenAPIの参照"],
   ["docs/CONTRIBUTING.md", "開発", "コントリビューション", "実装、調査、レビューの進め方"],
   [
-    "docs/protocol/dictionary.md",
+    "docs/reference/protocol/dictionary.md",
     "開発",
     "プロトコルとRPC辞書",
     "LINE通信の呼び出しとDesktopの検証根拠を辿る",

@@ -73,7 +73,7 @@ LINE.js / stack のメソッド名を探す:
 # packages/protocol/stack/base/service/talk/mod.ts
 ```
 
-または [protocol/dictionary.md](./protocol/dictionary.md) / `RPC_DICTIONARY` を見る。
+または [reference/protocol/dictionary.md](./reference/protocol/dictionary.md) / `RPC_DICTIONARY` を見る。
 
 ### 2. Desktop で同じ名前を探す（必須）
 
@@ -158,6 +158,6 @@ bun run typecheck
 | -------------------------------------------------- | -------------------------- |
 | [onboarding.md](./onboarding.md)                   | 新規参入チェックリスト     |
 | [architecture.md](./architecture.md)               | 層構造                     |
-| [protocol/dictionary.md](./protocol/dictionary.md) | RPC 辞書                   |
+| [reference/protocol/dictionary.md](./reference/protocol/dictionary.md) | RPC 辞書                   |
 | [tools/desktop-delta.md](./tools/desktop-delta.md) | Desktop 更新時の差分調査   |
 | [../AGENTS.md](../AGENTS.md)                       | エージェント向け全体ガイド |

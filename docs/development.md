@@ -70,7 +70,7 @@ bun run focus -- sendMessage
 
 ## プロトコル機能を足すとき
 
-1. [protocol/dictionary.md](./protocol/dictionary.md) で RPC 名を確認
+1. [reference/protocol/dictionary.md](./reference/protocol/dictionary.md) で RPC 名を確認
 2. vyline-search の `bun run find` で Desktop 検証
 3. `protocol/src/domain/` に facade
 4. `src/backend/service/lineService.ts` + `api/line.ts`

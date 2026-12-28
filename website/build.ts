@@ -165,7 +165,7 @@ const home = (await readFile(join(source, "index.html"), "utf8"))
     entries([
       "docs/architecture.md",
       "docs/developers/index.md",
-      "docs/api/openapi.md",
+      "docs/reference/api/openapi.md",
       "links/README.md",
     ]),
   );

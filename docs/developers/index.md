@@ -25,7 +25,7 @@
 ## Step 2: API を使ってみる（20分）
 
 1. Swagger UI を開く: <http://127.0.0.1:3001/docs>
-2. [../api/openapi.md](../api/openapi.md) — 仕様の管理方法
+2. [../reference/api/openapi.md](../reference/api/openapi.md) — 仕様の管理方法
 3. サンプルを実行:
 
 ```bash
@@ -39,7 +39,7 @@ bun run test:api   # 全エンドポイント smoke test
 
 ## Step 4: プロトコルに触れる（必要になったら）
 
-- [../protocol/dictionary.md](../protocol/dictionary.md) — RPC 辞書
+- [../reference/protocol/dictionary.md](../reference/protocol/dictionary.md) — RPC 辞書
 - プロトコルスタック本体は `packages/protocol` にある。
 
 ## Step 5: 品質ゲート
