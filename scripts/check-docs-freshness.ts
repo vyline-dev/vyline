@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // Check that docs carrying last_reviewed front-matter are still within their
-// review interval. Exits 1 when a page is past its review deadline, so CI
-// can fail the build until the page is reviewed (or its last_reviewed date
+// review interval. Exits 1 when a page is past its review deadline, so the
+// weekly workflow fails until the page is reviewed (or its last_reviewed date
 // is refreshed after a real review).
 //
 // Front-matter format (at the very top of the .md file):
@@ -82,7 +82,7 @@ for await (const path of walk(docsRoot)) {
   const due = new Date(reviewed);
   due.setDate(due.getDate() + interval);
   const daysLeft = Math.floor((due.getTime() - today.getTime()) / 86_400_000);
-  const line = `${rel}: reviewed ${fm.last_reviewed}, due ${due.toISOString().slice(0, 10)} (${daysLeft >= 0 ? `${daysLeft} days left` : `${-daysLeft} days overdue`})`;
+  const line = `${rel}: reviewed ${fm.last_reviewed}, due ${due.toLocaleDateString("sv-SE")} (${daysLeft >= 0 ? `${daysLeft} days left` : `${-daysLeft} days overdue`})`;
   if (daysLeft < 0) overdue.push(line);
   else if (daysLeft <= WARN_WITHIN_DAYS) dueSoon.push(line);
   else ok.push(line);
