@@ -109,7 +109,8 @@ function extFromContentType(ct: string): string {
   return ".bin";
 }
 
-function sniffContentType(buf: Uint8Array): string | null {
+/** 先頭のバイトから、画像・動画・音声の種類を見分ける。分からなければ null。 */
+export function sniffContentType(buf: Uint8Array): string | null {
   if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "image/jpeg";
   if (buf.length >= 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47)
     return "image/png";
@@ -126,8 +127,14 @@ function sniffContentType(buf: Uint8Array): string | null {
     buf[11] === 0x50
   )
     return "image/webp";
-  if (buf.length >= 8 && buf[4] === 0x66 && buf[5] === 0x74 && buf[6] === 0x79 && buf[7] === 0x70)
+  if (buf.length >= 8 && buf[4] === 0x66 && buf[5] === 0x74 && buf[6] === 0x79 && buf[7] === 0x70) {
+    // M4A・HEIC・AVIF も MP4 と同じ ftyp で始まるので、続くブランド名で分ける。
+    const brand = String.fromCharCode(...buf.subarray(8, 12));
+    if (/^M4[AB] /.test(brand)) return "audio/m4a";
+    if (/^(?:hei|hev|mif1|msf1)/.test(brand)) return "image/heic";
+    if (/^avi[fs]/.test(brand)) return "image/avif";
     return "video/mp4";
+  }
   return null;
 }
 

@@ -14,6 +14,7 @@ import {
 import {
   readMediaStorage,
   removeMediaStorageEntry,
+  sniffContentType,
   writeMediaStorage,
 } from "../../storage/mediaStorage.js";
 import {
@@ -499,6 +500,9 @@ export const bootstrapRouter = createRouter()
         let media: Awaited<ReturnType<typeof fetchMessageMedia>>;
         try {
           media = await fetchMessageMedia(accountId, chatMid, messageId, preview);
+          // 復号できなかったデータなどで、保存済みの画像を上書きしない。
+          if (cached && !sniffContentType(media.bytes))
+            throw new Error("refetched data is not media");
         } catch (err) {
           if (!cached) throw err;
           // LINE 側の期限切れなどで取り直せないときは、保存済みの分を残して返す。

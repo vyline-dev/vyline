@@ -21,7 +21,7 @@ Vyline の HTTP BFF、service/domain、LINE transport/RPC の対応を evidence-
 
 LINE BFF は原則 `src/backend/api/line.ts` の `/api/line/:accountId/...`。`:accountId` が account scope であり、service へ同 ID を渡して session/client を分離する。
 
-OpenAPI はルートの定義から作る（`src/backend/api/spec.ts`）。WebSocket upgrade の `/line/{accountId}/call/ws` は `src/backend/index.ts` に実体があるため別扱いとする。
+OpenAPI はルートの定義から作る（`src/backend/api/spec.ts`）。WebSocket upgrade の `/api/line/{accountId}/call/ws`（以前の `/line/{accountId}/call/ws` も使える）は `src/backend/index.ts` に実体があるため別扱いとする。
 
 ## Evidence-backed mappings
 
@@ -47,7 +47,7 @@ OpenAPI はルートの定義から作る（`src/backend/api/spec.ts`）。WebSo
 | login | `/login/email`, `/login/qr`, `/login/token`, `/restore` | client manager → patched login | `/api/v3p/rs` | `loginV2` / `confirmE2EELogin` implementation types | transport evidence | unknown |
 | Album | Album BFF routes | Album service/client | Album REST `/ext/album/api/v6/...` + OBS host | REST request/response models in implementation | not a Talk/Square Desktop RPC mapping | unknown |
 | Note | Note BFF routes | Timeline/Note service/client | Timeline REST `/ext/note/nt/api/v57/...` | REST request/response models in implementation | not a Talk/Square Desktop RPC mapping | unknown |
-| Call control | `/api/line/:accountId/call/start`, `/call/end`, `/call/status`; WS `/call/ws` | `callManager` managed session | mixed call backend/protocol; WebSocket PCM is local BFF transport | call session/status types in backend/frontend | live LINE call protocol success not established by this audit | unknown |
+| Call control | `/api/line/:accountId/call/start`, `/call/end`, `/call/status`; WS `/api/line/:accountId/call/ws` | `callManager` managed session | mixed call backend/protocol; WebSocket PCM is local BFF transport | call session/status types in backend/frontend | live LINE call protocol success not established by this audit | unknown |
 
 ## Relation `/RE4` correction
 

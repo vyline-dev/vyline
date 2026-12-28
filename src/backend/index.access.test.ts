@@ -200,6 +200,50 @@ if (process.env.VYLINE_ACCESS_TEST_CHILD !== "1") {
     expect(upgrades).toBe(1);
   });
 
+  describe("the subdevice cookie", () => {
+    const cookieOf = ({ headers }: Awaited<ReturnType<typeof pair>>) =>
+      `vyline-sd-token=${headers.authorization.slice(7)}; vyline-sd-installation=${headers["x-vyline-installation-id"]}`;
+
+    test("opens the media routes of its own account, and nothing else", async () => {
+      const cookie = cookieOf(await pair("account-a"));
+      const get = (path: string) => remote(path, { headers: { cookie } });
+      // ゲートを通ると各ルートの処理まで進み、そのルートのエラーになる
+      const media = await get("/api/line/account-a/media/chat/1");
+      expect(await media.json()).toMatchObject({ error: "not logged in" });
+      const cdn = await get("/api/cdn/line?u=https%3A%2F%2Fexample.com%2Fa.png");
+      expect(await cdn.json()).toMatchObject({ error: "url not allowed" });
+      expect((await get("/api/line/account-a/recordings/r/file")).status).toBe(404);
+
+      expect((await get("/api/line/account-b/media/chat/1")).status).toBe(403);
+      expect((await get("/api/line/account-a/getMessageBoxes")).status).toBe(401);
+      expect((await get("/api/auth/accounts")).status).toBe(401);
+      const bad = { cookie: "vyline-sd-token=x; vyline-sd-installation=y" };
+      expect((await remote("/api/cdn/line", { headers: bad })).status).toBe(401);
+    });
+
+    test.each(["/api/line", "/line"])("opens the call WebSocket at %s", async (base) => {
+      const cookie = cookieOf(await pair("account-a"));
+      const connect = async (account: string, headers: Record<string, string>) => {
+        const before = upgrades;
+        const response = await remote(`${base}/${account}/call/ws?sessionId=s`, {
+          headers: {
+            upgrade: "websocket",
+            origin: "http://vyline.test",
+            host: "vyline.test",
+            ...headers,
+          },
+        });
+        return upgrades > before ? "upgraded" : response.status;
+      };
+      expect(await connect("account-a", { cookie })).toBe("upgraded");
+      // 同じホストのほかのサービスが置いた、読めない値の cookie があってもつながる
+      expect(await connect("account-a", { cookie: `other=100%; ${cookie}` })).toBe("upgraded");
+      expect(await connect("account-a", {})).toBe(401);
+      expect(await connect("account-b", { cookie })).toBe(403);
+      expect(await connect("account-a", { cookie, origin: "http://other.test" })).toBe(403);
+    });
+  });
+
   // 上のテストは upgrade を差し替えているため、本物の接続はここで確かめる。
   test("the call WebSocket connects on a real server", async () => {
     const real = Bun.serve({ ...server, port: 0, hostname: "127.0.0.1" });

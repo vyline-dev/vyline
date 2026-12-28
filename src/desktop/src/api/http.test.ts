@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import { Hono } from "hono";
 import { handoffRouter } from "../../../backend/api/handoff.js";
-import { api } from "./client";
+import { api, ensureSubdeviceAuthCookies } from "./client";
 
 const MID = "u1234567890abcdef1234567890abcdef";
 const previousFetch = globalThis.fetch;
@@ -109,4 +109,27 @@ test("項目名と本文の間違いは型検査で分かる", async () => {
   expect(result.status.enabled).toBe(true);
   // @ts-expect-error 応答に無い項目
   expect(result.status.enable).toBeUndefined();
+});
+
+test("サブデバイスの cookie は /api/ に置き、以前の path の分を消す", () => {
+  const jar = new Map([["vyline-sd-token /api/line/", "old-token"]]);
+  const previousDocument = Object.getOwnPropertyDescriptor(globalThis, "document");
+  Object.defineProperty(globalThis, "document", {
+    configurable: true,
+    value: {
+      set cookie(line: string) {
+        const [, name, value, path] = /^([^=]+)=([^;]*); path=([^;]+)/.exec(line)!;
+        if (line.includes("Max-Age=0")) jar.delete(`${name} ${path}`);
+        else jar.set(`${name} ${path}`, value!);
+      },
+    },
+  });
+  try {
+    ensureSubdeviceAuthCookies();
+  } finally {
+    if (previousDocument) Object.defineProperty(globalThis, "document", previousDocument);
+    else Reflect.deleteProperty(globalThis, "document");
+  }
+  expect([...jar.keys()].sort()).toEqual(["vyline-sd-installation /api/", "vyline-sd-token /api/"]);
+  expect(jar.get("vyline-sd-token /api/")).toBe("session-token");
 });
