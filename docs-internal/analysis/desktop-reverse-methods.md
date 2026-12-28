@@ -161,5 +161,5 @@ Updater: `Vyline/packages/protocol/src/updater/VylineUpdater.ts`（更新検知�
 ## 参照
 
 - [e2ee-decrypt-journey.md](./e2ee-decrypt-journey.md)
-- [../login-flow.md](../../docs/reference/login-flow.md)
+- [login-flow.md](../../docs/reference/login-flow.md)
 - `Vyline/packages/protocol/src/desktop/*`
