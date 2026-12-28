@@ -189,6 +189,6 @@ desktop (React + Vite) ──HTTP──► backend (Hono on Bun)
 | [docs/README.md](../../docs/README.md)                      | 索引                     |
 | [onboarding.md](../../docs/onboarding.md)                   | 新規参入                 |
 | [CONTRIBUTING.md](../../docs/CONTRIBUTING.md)               | 機能追加フロー           |
-| [protocol/dictionary.md](../../docs/protocol/dictionary.md) | RPC 辞書                 |
+| [reference/protocol/dictionary.md](../../docs/reference/protocol/dictionary.md) | RPC 辞書                 |
 | [architecture.md](../../docs/architecture.md)               | 層構造・lineService 接点 |
 | [tools/](../../docs/tools/)                                 | Vyline-Search 検索ツール |

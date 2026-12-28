@@ -75,7 +75,7 @@ VylineはLINEの公式アプリではありません。外部サーバー利用�
 | セットアップとFAQ | [使い始める](docs/start-here.md) |
 | Windows・macOS・Linux・Docker配布 | [配布ガイド](docs/distribution.md) |
 | Bunとvyl CLIを登録して起動する | [CLI導入ガイド](docs/install/cli.md) |
-| API | [OpenAPI・公開API](docs/api/openapi.md) |
+| API | [OpenAPI・公開API](docs/reference/api/openapi.md) |
 | 開発への参加 | [コントリビューション](docs/CONTRIBUTING.md) · [メンテナー募集](docs/maintainers.md) |
 | v0.5.0など過去仕様 | [リリース履歴](docs/changes/releases.md) |
 | すべてのドキュメント | [ドキュメント索引](docs/README.md) |

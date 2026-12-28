@@ -73,7 +73,7 @@ Vyline is not an official LINE app. When using an external server, verify where 
 | Setup and FAQ | [Getting Started](docs/start-here.md) (Japanese only) |
 | Windows, macOS, Linux, and Docker | [Distribution Guide](docs/distribution.md) (Japanese only) |
 | Register and launch with Bun and vyl | [CLI installation guide](docs/install/cli.md) (Japanese only) |
-| API | [OpenAPI and Public API](docs/api/openapi.md) (Japanese only) |
+| API | [OpenAPI and Public API](docs/reference/api/openapi.md) (Japanese only) |
 | Contributions and maintainers | [Contribution Guide](docs/CONTRIBUTING.md) (Japanese only) · [Maintainers](docs/maintainers.en.md) |
 | Historical behavior such as v0.5.0 | [Release History](docs/changes/releases.en.md) |
 | All documentation | [Documentation Index](docs/README.md) (Japanese only) |

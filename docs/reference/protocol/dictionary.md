@@ -106,6 +106,6 @@ bun run focus -- sendMessage
 
 ## 関連
 
-- [tools/find-native-symbol.md](../tools/find-native-symbol.md)
-- [tools/desktop-delta.md](../tools/desktop-delta.md)
-- [CONTRIBUTING.md](../CONTRIBUTING.md)
+- [tools/find-native-symbol.md](../../tools/find-native-symbol.md)
+- [tools/desktop-delta.md](../../tools/desktop-delta.md)
+- [CONTRIBUTING.md](../../CONTRIBUTING.md)

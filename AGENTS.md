@@ -383,7 +383,7 @@ bun run version:check                     # package / notes / changelog / README
 | [docs/architecture.md](docs/architecture.md)                                             | 層構造・データフロー                     |
 | [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)                                             | 機能追加フロー (辞書→Desktop→domain→BFF) |
 | [docs/development.md](docs/development.md)                                               | 開発コマンド・環境変数                   |
-| [docs/protocol/dictionary.md](docs/protocol/dictionary.md)                               | RPC 辞書・Desktop 検証表                 |
+| [docs/reference/protocol/dictionary.md](docs/reference/protocol/dictionary.md)                               | RPC 辞書・Desktop 検証表                 |
 | [docs/tools/find-native-symbol.md](docs/tools/find-native-symbol.md)                     | Desktop 内シンボル検索                   |
 | [packages/protocol/src/dictionary/rpcMap.ts](packages/protocol/src/dictionary/rpcMap.ts) | RPC_DICTIONARY (検索ツール)              |
 | [packages/protocol/README.md](packages/protocol/README.md)                               | Vyline パッケージ                        |

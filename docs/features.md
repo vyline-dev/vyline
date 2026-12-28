@@ -57,7 +57,7 @@
 ## 自分の環境へ広げる
 
 外観は[VyTheme](./how-to/themes.md)、別端末からの利用は[サブデバイス接続](./subdevices.md)を参照してください。
-外部プログラムとの連携は[公開API](./api/openapi.md)、サーバー運用は[Docker導入](./install/docker.md)と[セルフホスト](./selfhosting.md)にまとめています。
+外部プログラムとの連携は[公開API](./reference/api/openapi.md)、サーバー運用は[Docker導入](./install/docker.md)と[セルフホスト](./selfhosting.md)にまとめています。
 プラグインは設定画面（プラグイン）または管理 API（`GET /api/plugins` など）からインストール・有効化できます。1.0.2 で除去されたのは旧プラグイン基盤（vyline-plugin サブモジュール）で、現行の管理 API と設定 UI ではありません。詳しくは[プラグインシステム](./developers/plugin-system.md)を参照してください。現行配布版にプラグインストアはありません。
 
 ## 検証状況
