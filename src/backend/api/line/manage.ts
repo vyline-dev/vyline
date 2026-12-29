@@ -105,7 +105,7 @@ export const manageRouter = createRouter()
       const { accountId, chatMid } = c.req.param();
       try {
         const client = requireClient(accountId);
-        const result = await fetchBuddyChatBar(client, chatMid);
+        const result = await fetchBuddyChatBar(accountId, client, chatMid);
         return success(c, { ...result });
       } catch (err) {
         return handleError(err, c);

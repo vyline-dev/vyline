@@ -106,16 +106,23 @@ export function ChatBar({
   barItems,
   onOpenUrl,
   onSendMessage,
+  live = true,
 }: {
   barItems: ChatBarItem[];
   onOpenUrl: (url: string) => void;
   onSendMessage: (text: string) => void;
+  /**
+   * 表示中のメニューがライブ取得のものかどうか。
+   * false のときはサーバーのキャッシュ表示で、最新のものとは限らない。
+   * 見た目は変えず、読み上げ用のラベルだけ区別する。
+   */
+  live?: boolean;
 }) {
   if (!Array.isArray(barItems) || barItems.length === 0) return null;
   return (
     <div
       role="toolbar"
-      aria-label="リッチメニュー"
+      aria-label={live ? "リッチメニュー" : "リッチメニュー（前回取得したもの）"}
       className="flex shrink-0 overflow-x-auto border-t border-[var(--vy-border)] bg-[var(--vy-surface)]"
     >
       {barItems.map((item, index) => {

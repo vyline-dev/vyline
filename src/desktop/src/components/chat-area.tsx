@@ -165,6 +165,9 @@ function ChatAreaBase() {
   const [olderState, setOlderState] = useState({ hasMore: true, loading: false });
   // 公式アカウントのチャットバー（リッチメニュー）。公式アカウント以外では null のまま。
   const [chatBar, setChatBar] = useState<ChatBarData | null>(null);
+  // 表示中のメニューがライブ取得のものかどうか。false のときは、
+  // ライブ取得に失敗してサーバーがキャッシュを返したもの。
+  const [chatBarLive, setChatBarLive] = useState(true);
 
   const chat = chats.find((c) => c.id === activeChatId) ?? null;
   const membersById = useMemo(
@@ -211,6 +214,7 @@ function ChatAreaBase() {
   useEffect(() => {
     // 前のトークのメニューが残ると、押したときに今のトークへ送られるため、先に消す。
     setChatBar(null);
+    setChatBarLive(true);
     if (!accountId || !activeChatId || !chat?.isOfficial) return;
     let cancelled = false;
     const load = async () => {
@@ -221,6 +225,9 @@ function ChatAreaBase() {
           if (cancelled || useStore.getState().activeChatId !== activeChatId) return;
           if (res.ok && res.chatBar) {
             setChatBar(res.chatBar);
+            // fetched が false のときはサーバーのキャッシュ表示。
+            // ライブ取得の成功と見せかけないため、区別して持つ。
+            setChatBarLive(res.fetched ?? true);
             return;
           }
         } catch {
@@ -1186,6 +1193,7 @@ function ChatAreaBase() {
         {chat && shouldShowChatBar(chat.isOfficial, chatBar) && chatBar && (
           <ChatBar
             barItems={chatBar.barItems}
+            live={chatBarLive}
             onOpenUrl={(url) => window.open(url, "_blank", "noopener,noreferrer")}
             onSendMessage={(text) => {
               if (!accountId || !activeChatId) return;
