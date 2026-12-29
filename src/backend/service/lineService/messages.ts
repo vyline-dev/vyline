@@ -471,6 +471,12 @@ export async function fetchMessagesSince(
   });
 }
 
+/** 一覧最新とローカル最新がこれ以上ずれたら履歴が古いとみなす */
+const STALE_HISTORY_GAP_MS = 60_000;
+/** 補完RPCのチャットごとクールダウン（履歴に出ない最終メッセージ対策） */
+const STALE_HISTORY_REFETCH_COOLDOWN_MS = 10 * 60_000;
+const staleHistoryRefetchAt = new Map<string, number>();
+
 /** メッセージ履歴取得 (E2EE 対応)。before* 指定でより古いページを取得 */
 export async function fetchMessages(
   accountId: string,
@@ -512,6 +518,40 @@ export async function fetchMessages(
   if (!opts?.force && !isPagination && !isSpecial) {
     const local = await getStoredMessages(accountId, chatMid, limit);
     if (local.length > 0) {
+      // 一覧（MessageBox由来）の最新時刻がローカル履歴の最新より大きく新しい場合は、
+      // push/deltaの取りこぼしで履歴が古いまま固定されている可能性があるため、
+      // local-onlyにせずRPCで補完取得する（fetchMessagesInnerがマージして保存する）。
+      // 通知メッセージ等、履歴に出てこない最終メッセージでも毎回RPCしないよう
+      // チャットごとにクールダウンを置く。
+      const localLatest = Math.max(...local.map((m) => m.createdTime ?? 0));
+      let boxLatest = 0;
+      try {
+        const chats = await getStoredChats(accountId);
+        boxLatest = chats.find((c) => c.mid === chatMid)?.lastMessageTime ?? 0;
+      } catch {
+        boxLatest = 0;
+      }
+      const cooldownKey = `${accountId}:${chatMid}`;
+      const lastRefetch = staleHistoryRefetchAt.get(cooldownKey) ?? 0;
+      if (
+        boxLatest > localLatest + STALE_HISTORY_GAP_MS &&
+        Date.now() - lastRefetch > STALE_HISTORY_REFETCH_COOLDOWN_MS
+      ) {
+        staleHistoryRefetchAt.set(cooldownKey, Date.now());
+        log.info(
+          {
+            accountId,
+            chatMid,
+            localLatest: new Date(localLatest).toISOString(),
+            boxLatest: new Date(boxLatest).toISOString(),
+            localCount: local.length,
+          },
+          "local history stale vs message box — refetching from server",
+        );
+        return runTalkFetchUrgent(accountId, () =>
+          fetchMessagesInner(accountId, chatMid, limit, opts),
+        );
+      }
       // local-first は本当に local-only にする。表示要求に便乗した履歴RPCは発火させない。
       // 新着は push / delta、明示同期は force 経路が担当する。
       return local;
